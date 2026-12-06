@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Com'Pass">
+  <defs>
+    <linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A73A64"/>
+      <stop offset=".5" stop-color="#6B4FD0"/>
+      <stop offset="1" stop-color="#52C6EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="url(#g-compass)"/>
+  <!-- La bulle de parole fait cadran : le disque, puis la queue en bas à gauche. -->
+  <path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/>
+  <circle cx="16" cy="14.8" r="9.3" fill="#fff"/>
+  <!-- L'aiguille porte une app par moitié : nord Pictool, sud Com'On. -->
+  <path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/>
+  <path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/>
+</svg>

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2733">
+<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, et Com'On, pour parler avec des pictogrammes. Rien à installer, aucun compte.">
+<title>Com'Pass</title>
+<!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
+     et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
+     file://, où un fichier d'icône séparé peut être refusé. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23A73A64%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%236B4FD0%27/%3E%3Cstop offset=%271%27 stop-color=%27%2352C6EA%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M11.5 22.3 L9 28.8 L16.3 23.4 Z%27 fill=%27white%27/%3E%3Ccircle cx=%2716%27 cy=%2714.8%27 r=%279.3%27 fill=%27white%27/%3E%3Cpath d=%27M20.24 10.56 L17.48 16.28 L14.52 13.32 Z%27 fill=%27%23ED8B00%27/%3E%3Cpath d=%27M11.76 19.04 L17.48 16.28 L14.52 13.32 Z%27 fill=%27%231C9C4D%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Remise à zéro minimale : la plateforme d'artifacts la fournissait, une page
+   servie telle quelle doit la porter elle-même. */
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body { margin: 0; }
+img { max-width: 100%; }
+
+/* Mise en page : un masthead sombre fermé par la clé de Fitzgerald en bande
+   pleine largeur, puis deux panneaux d'accès côte à côte (empilés sur
+   téléphone), puis les règles communes aux deux applications.
+   Thème sombre par défaut, comme Pictool et Com'On. */
+:root {
+  --fond:        #1D2733;
+  --plateau:     #2B3847;
+  --barre:       #22303F;
+  --bord:        #3A4A5E;
+  --bord-fort:   #55687F;
+  --encre:       #F2F6FA;
+  --encre-doux:  #A9BCD2;
+  --encre-faible:#8FA3BA;
+
+  /* Couleurs de marque : fixes dans les deux thèmes, comme dans les apps. */
+  --pictool-1:   #A73A64;
+  --pictool-2:   #ED8B00;
+  --comon-1:     #1C9C4D;
+  --comon-2:     #52C6EA;
+  /* La même couleur posée en texte, selon le fond. */
+  --pictool-txt: #FFC56B;
+  --comon-txt:   #8FE5B4;
+  --sur-orange:  #16202B;
+  --sur-vert:    #FFFFFF;
+
+  --ombre: 0 6px 18px rgba(0, 0, 0, .45);
+  --rayon: 16px;
+
+  --titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --texte: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fond:        #EEF2F6;
+    --plateau:     #FFFFFF;
+    --barre:       #E3EBF3;
+    --bord:        #C8D4E0;
+    --bord-fort:   #AFC0D0;
+    --encre:       #16202B;
+    --encre-doux:  #51637A;
+    --encre-faible:#64788E;
+    --pictool-txt: #8A5200;
+    --comon-txt:   #116235;
+    --ombre: 0 6px 18px rgba(22, 32, 43, .12);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --fond:        #EEF2F6;
+  --plateau:     #FFFFFF;
+  --barre:       #E3EBF3;
+  --bord:        #C8D4E0;
+  --bord-fort:   #AFC0D0;
+  --encre:       #16202B;
+  --encre-doux:  #51637A;
+  --encre-faible:#64788E;
+  --pictool-txt: #8A5200;
+  --comon-txt:   #116235;
+  --ombre: 0 6px 18px rgba(22, 32, 43, .12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.08; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+
+.contenu {
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bande { padding-block: clamp(2.25rem, 5vw, 3.5rem); }
+
+/* ───────────── Masthead ───────────── */
+.masthead {
+  background: linear-gradient(170deg, var(--barre) 0%, var(--fond) 100%);
+  border-bottom: 1px solid var(--bord);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: 0;
+}
+.barre-haut { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
+.marque { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.marque-logo { display: flex; flex: none; }
+.marque-logo svg { width: 38px; height: 38px; border-radius: 10px; box-shadow: var(--ombre); display: block; }
+/* Le nom de la suite, et sa devise juste en dessous. */
+.marque-nom {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+  min-width: 0;
+}
+.marque-nom small {
+  display: block;
+  font-family: var(--texte);
+  font-weight: 500;
+  font-size: .72rem;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  color: var(--encre-faible);
+}
+
+.btn-theme {
+  flex: none;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 11px;
+  background: var(--plateau);
+  color: var(--encre-doux);
+  cursor: pointer;
+}
+.btn-theme:hover { color: var(--encre); border-color: var(--encre-faible); }
+
+.sur-titre {
+  margin-top: clamp(1.75rem, 5vw, 3rem);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--encre-faible);
+}
+.masthead h1 {
+  margin-top: .6rem;
+  font-size: clamp(2.1rem, 6.5vw, 3.4rem);
+  letter-spacing: -.025em;
+  max-width: 24ch;
+}
+.chapo {
+  margin-top: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  max-width: 58ch;
+  font-size: clamp(1.02rem, 2.4vw, 1.14rem);
+  color: var(--encre-doux);
+}
+
+/* La clé de Fitzgerald, en bande : c'est le code couleur que les deux
+   applications partagent, pas une décoration. */
+.cle { display: flex; height: 10px; }
+.cle span { flex: 1 1 0; transform-origin: bottom; }
+@keyframes pousse { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cle span { animation: pousse .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .cle span:nth-child(1) { animation-delay: .00s }
+  .cle span:nth-child(2) { animation-delay: .05s }
+  .cle span:nth-child(3) { animation-delay: .10s }
+  .cle span:nth-child(4) { animation-delay: .15s }
+  .cle span:nth-child(5) { animation-delay: .20s }
+  .cle span:nth-child(6) { animation-delay: .25s }
+  .cle span:nth-child(7) { animation-delay: .30s }
+  .cle span:nth-child(8) { animation-delay: .35s }
+}
+
+/* ───────────── Les deux applications ───────────── */
+.grille-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  background: var(--plateau);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  transition: transform .18s ease, border-color .18s ease;
+}
+@media (prefers-reduced-motion: reduce) { .app { transition: none; } }
+.app:hover { transform: translateY(-2px); border-color: var(--bord-fort); }
+.app-logo { width: 46px; height: 46px; border-radius: 12px; display: block; }
+.app h2 { font-size: clamp(1.45rem, 3.6vw, 1.75rem); letter-spacing: -.02em; }
+.app-pictool h2 { color: var(--pictool-txt); }
+.app-comon h2 { color: var(--comon-txt); }
+.app-slogan {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--encre-faible);
+  margin-top: .3rem;
+}
+.app-texte { color: var(--encre-doux); max-width: 46ch; }
+.puces { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.puces li {
+  font-size: .8rem;
+  padding: .22rem .6rem;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  color: var(--encre-doux);
+  background: color-mix(in srgb, var(--fond) 55%, transparent);
+}
+.app-bas { margin-top: auto; display: flex; flex-direction: column; gap: .7rem; }
+.ouvrir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .72rem 1.1rem;
+  border-radius: 12px;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: filter .15s ease;
+}
+.ouvrir:hover { filter: brightness(1.08); }
+.app-pictool .ouvrir { background: var(--pictool-2); color: var(--sur-orange); }
+.app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
+.ouvrir svg { flex: none; }
+.usage { font-size: .84rem; color: var(--encre-faible); }
+
+/* ───────────── Ce qui vaut pour les deux ───────────── */
+.commun { background: var(--barre); border-block: 1px solid var(--bord); }
+.titre-section { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.015em; }
+.regles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.1rem 1.75rem;
+  margin-top: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.regles li { min-width: 0; }
+.regles b { display: block; font-family: var(--titre); font-weight: 700; font-size: 1.02rem; }
+.regles span { color: var(--encre-doux); font-size: .94rem; }
+
+/* ───────────── Légende de la clé ───────────── */
+.legende {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: .55rem;
+  margin-top: 1.4rem;
+  list-style: none;
+  padding: 0;
+}
+.legende li {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  min-width: 0;
+  padding: .45rem .7rem;
+  border-radius: 10px;
+  background: var(--plateau);
+  border: 1px solid var(--bord);
+}
+.pastille { flex: none; width: 14px; height: 14px; border-radius: 4px; align-self: center; }
+.legende b { font-weight: 600; font-size: .92rem; }
+.legende em { font-style: normal; color: var(--encre-faible); font-size: .82rem; }
+
+/* ───────────── Pied ───────────── */
+.pied { border-top: 1px solid var(--bord); }
+.pied p { font-size: .84rem; color: var(--encre-faible); max-width: 70ch; }
+.pied p + p { margin-top: .7rem; }
+.pied a { color: var(--encre-doux); }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--pictool-2);
+  outline-offset: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="masthead">
+  <div class="contenu">
+    <div class="barre-haut">
+      <div class="marque">
+        <!-- La marque Com'Pass : la bulle de parole fait cadran de boussole. Le dégradé
+             part du magenta où commence Pictool et finit sur le cyan où finit Com'On,
+             et l'aiguille porte une application par moitié : nord Pictool, sud Com'On. -->
+        <span class="marque-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <defs>
+              <linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#A73A64"/>
+                <stop offset=".5" stop-color="#6B4FD0"/>
+                <stop offset="1" stop-color="#52C6EA"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#g-compass)"/>
+            <path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/>
+            <circle cx="16" cy="14.8" r="9.3" fill="#fff"/>
+            <path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/>
+            <path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/>
+          </svg>
+        </span>
+        <span class="marque-nom">Com'Pass<small>on se comprend</small></span>
+      </div>
+
+      <button id="btn-theme" class="btn-theme" type="button" aria-label="Passer en thème clair">
+        <svg id="icone-soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
+          <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg id="icone-lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" hidden>
+          <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="sur-titre">Applications web · libres d'accès</p>
+    <h1>Fabriquer les supports, donner la parole.</h1>
+    <p class="chapo">
+      Deux applications qui travaillent les pictogrammes ARASAAC, chacune de son côté :
+      l'une fabrique et imprime les supports visuels, l'autre parle à voix haute.
+      Pour toute personne qui en a besoin, et pour celles qui l'accompagnent.
+      Rien à installer, aucun compte à créer.
+    </p>
+  </div>
+
+  <div class="cle" aria-hidden="true">
+    <span style="background:#f6c744"></span>
+    <span style="background:#5bb85e"></span>
+    <span style="background:#4f9ddb"></span>
+    <span style="background:#f0902f"></span>
+    <span style="background:#ef8fbb"></span>
+    <span style="background:#a884d4"></span>
+    <span style="background:#e05454"></span>
+    <span style="background:#b9b9b9"></span>
+  </div>
+</header>
+
+<main>
+  <section class="bande">
+    <div class="contenu grille-apps">
+
+      <article class="app app-pictool">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-pictool-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A73A64"/>
+              <stop offset="1" stop-color="#ED8B00"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#g-pictool-carte)"/>
+          <rect x="7" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
+          <rect x="17.5" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
+        </svg>
+        <div>
+          <h2>Pictool</h2>
+          <p class="app-slogan">Supports visuels</p>
+        </div>
+        <p class="app-texte">
+          On cherche un mot, on clique un pictogramme, on remplit une grille, on imprime.
+          Cinq types de support, vos propres photos si besoin, export PDF en A4 ou A3.
+        </p>
+        <ul class="puces">
+          <li>Séquentiel</li>
+          <li>Cartes à découper</li>
+          <li>TLA</li>
+          <li>Planning de la semaine</li>
+          <li>Calendrier du mois</li>
+        </ul>
+        <div class="app-bas">
+          <a class="ouvrir" href="https://julienverstraet.github.io/pictool/">
+            Ouvrir Pictool
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="usage">On prépare, on exporte en PDF, on imprime, on affiche.</p>
+        </div>
+      </article>
+
+      <article class="app app-comon">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-comon-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1C9C4D"/>
+              <stop offset="1" stop-color="#52C6EA"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#g-comon-carte)"/>
+          <rect x="5" y="8" width="22" height="14" rx="4" fill="#fff"/>
+          <path d="M10 22 L10 27 L15.5 22 Z" fill="#fff"/>
+          <rect x="8.5" y="13" width="4.5" height="4.5" rx="1.2" fill="#1C9C4D"/>
+          <rect x="13.75" y="13" width="4.5" height="4.5" rx="1.2" fill="#F7A834"/>
+          <rect x="19" y="13" width="4.5" height="4.5" rx="1.2" fill="#52C6EA"/>
+        </svg>
+        <div>
+          <h2>Com'On</h2>
+          <p class="app-slogan">Parler avec des images</p>
+        </div>
+        <p class="app-texte">
+          On appuie sur une image, elle est dite à voix haute et s'ajoute au message.
+          « manger · frites · encore » suffit à se faire comprendre : c'est l'idée qui compte,
+          pas la phrase.
+        </p>
+        <ul class="puces">
+          <li>Message lu à voix haute</li>
+          <li>Mes images, mes photos</li>
+          <li>Deuxième langue</li>
+          <li>13 000 pictogrammes</li>
+        </ul>
+        <div class="app-bas">
+          <a class="ouvrir" href="https://julienverstraet.github.io/comon/">
+            Ouvrir Com'On
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="usage">On appuie sur une image, l'appareil parle à votre place.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="bande commun">
+    <div class="contenu">
+      <h2 class="titre-section">Ce qui vaut pour les deux</h2>
+      <ul class="regles">
+        <li>
+          <b>Rien à installer</b>
+          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les deux applications tournent partout. Aucun compte, aucun mot de passe.</span>
+        </li>
+        <li>
+          <b>Internet seulement pour chercher</b>
+          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF et la voix fonctionnent hors ligne.</span>
+        </li>
+        <li>
+          <b>Les photos ne partent nulle part</b>
+          <span>Elles sont réduites puis rangées dans la mémoire du navigateur, sur l'appareil. Pensez à demander l'accord de la personne photographiée.</span>
+        </li>
+        <li>
+          <b>Le même code couleur</b>
+          <span>La clé de Fitzgerald, celle de TD Snap et d'ARASAAC. Qui connaît déjà le tableau papier retrouve ses repères à l'écran.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="contenu">
+      <h2 class="titre-section">La clé de Fitzgerald</h2>
+      <p class="app-texte" style="margin-top:.6rem">
+        Chaque catégorie de mot a sa couleur, la même d'une application à l'autre : le TLA
+        de Pictool et les tableaux de Com'On se lisent de la même façon.
+      </p>
+      <ul class="legende">
+        <li><span class="pastille" style="background:#f6c744"></span><span><b>Pronoms</b> <em>je, tu, elle</em></span></li>
+        <li><span class="pastille" style="background:#5bb85e"></span><span><b>Verbes</b> <em>veux, aller, manger</em></span></li>
+        <li><span class="pastille" style="background:#4f9ddb"></span><span><b>Descriptifs</b> <em>content, grand</em></span></li>
+        <li><span class="pastille" style="background:#f0902f"></span><span><b>Noms</b> <em>maman, eau</em></span></li>
+        <li><span class="pastille" style="background:#ef8fbb"></span><span><b>Mots sociaux</b> <em>oui, bonjour</em></span></li>
+        <li><span class="pastille" style="background:#a884d4"></span><span><b>Questions</b> <em>où, quoi</em></span></li>
+        <li><span class="pastille" style="background:#e05454"></span><span><b>Négation</b> <em>non, arrête</em></span></li>
+        <li><span class="pastille" style="background:#b9b9b9"></span><span><b>Divers</b> <em>encore, ici</em></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="bande pied">
+  <div class="contenu">
+    <p>
+      Les symboles pictographiques utilisés sont la propriété du Gouvernement d'Aragon et ont
+      été créés par Sergio Palao pour <a href="https://arasaac.org">ARASAAC</a>, qui les
+      distribue sous licence Creative Commons (BY-NC-SA).
+    </p>
+    <p>
+      Com'Pass réunit deux applications libres d'accès, pour les professionnels comme pour
+      les familles. Conçues par Julien, éducateur spécialisé — développées avec l'assistance
+      de Claude (Anthropic).
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var bouton  = document.getElementById('btn-theme');
+  var soleil  = document.getElementById('icone-soleil');
+  var lune    = document.getElementById('icone-lune');
+  var racine  = document.documentElement;
+
+  function lire() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  }
+  function ecrire(v) {
+    try { localStorage.setItem('theme', v); } catch (e) { /* navigation privée */ }
+  }
+
+  function sombreActuel() {
+    var choix = racine.getAttribute('data-theme');
+    if (choix === 'dark')  return true;
+    if (choix === 'light') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function majBouton() {
+    var sombre = sombreActuel();
+    soleil.hidden = !sombre;      // sur fond sombre, on propose le soleil
+    lune.hidden   = sombre;
+    bouton.setAttribute('aria-label', sombre ? 'Passer en thème clair' : 'Passer en thème sombre');
+  }
+
+  var memorise = lire();
+  if (memorise === 'dark' || memorise === 'light') racine.setAttribute('data-theme', memorise);
+  majBouton();
+
+  bouton.addEventListener('click', function () {
+    var vers = sombreActuel() ? 'light' : 'dark';
+    racine.setAttribute('data-theme', vers);
+    ecrire(vers);
+    majBouton();
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+    if (!racine.getAttribute('data-theme')) majBouton();
+  });
+})();
+</script>
+</body>
+</html>
