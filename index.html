@@ -196,6 +196,7 @@ a { color: inherit; }
   gap: 1.25rem;
 }
 .app {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -246,6 +247,16 @@ a { color: inherit; }
   transition: filter .15s ease;
 }
 .ouvrir:hover { filter: brightness(1.08); }
+
+/* Toute la carte ouvre l'application : la zone cliquable passe du bouton seul
+   au panneau entier, sans rien ajouter à l'écran. Le bouton reste le seul
+   élément focalisable, donc le clavier et les lecteurs d'écran ne voient
+   qu'une cible, celle qui porte le libellé. En contrepartie, le texte de la
+   carte n'est plus sélectionnable : c'est une carte qu'on ouvre, pas qu'on
+   recopie. */
+.ouvrir::after { content: ""; position: absolute; inset: 0; }
+.app:hover .ouvrir { filter: brightness(1.08); }
+
 .app-pictool .ouvrir { background: var(--pictool-2); color: var(--sur-orange); }
 .app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
 .ouvrir svg { flex: none; }
