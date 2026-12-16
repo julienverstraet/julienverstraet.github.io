@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2733">
-<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, et Com'On, pour parler avec des pictogrammes. Rien à installer, aucun compte.">
+<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, et Time'On, pour montrer combien de temps il reste. Rien à installer, aucun compte.">
 <title>Com'Pass</title>
 <!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
      et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
@@ -23,8 +23,8 @@ img { max-width: 100%; }
 
 /* Mise en page : un masthead sombre fermé par la clé de Fitzgerald en bande
    pleine largeur, puis deux panneaux d'accès côte à côte (empilés sur
-   téléphone), puis les règles communes aux deux applications.
-   Thème sombre par défaut, comme Pictool et Com'On. */
+   téléphone), puis les règles communes aux trois applications.
+   Thème sombre par défaut, comme Pictool, Com'On et Time'On. */
 :root {
   --fond:        #1D2733;
   --plateau:     #2B3847;
@@ -40,11 +40,18 @@ img { max-width: 100%; }
   --pictool-2:   #ED8B00;
   --comon-1:     #1C9C4D;
   --comon-2:     #52C6EA;
+  /* Time'On reprend le violet du milieu du dégradé de la boussole : il se
+     place entre le magenta de Pictool et le cyan de Com'On, ce qui était
+     déjà le cas dans le logo avant que l'application existe. */
+  --timeon-1:    #6B4FD0;
+  --timeon-2:    #52C6EA;
   /* La même couleur posée en texte, selon le fond. */
   --pictool-txt: #FFC56B;
   --comon-txt:   #8FE5B4;
+  --timeon-txt:  #B9A9FF;
   --sur-orange:  #16202B;
   --sur-vert:    #FFFFFF;
+  --sur-violet:  #FFFFFF;
 
   --ombre: 0 6px 18px rgba(0, 0, 0, .45);
   --rayon: 16px;
@@ -66,6 +73,7 @@ img { max-width: 100%; }
     --encre-faible:#64788E;
     --pictool-txt: #8A5200;
     --comon-txt:   #116235;
+    --timeon-txt:  #5B3FC4;
     --ombre: 0 6px 18px rgba(22, 32, 43, .12);
     color-scheme: light;
   }
@@ -81,6 +89,7 @@ img { max-width: 100%; }
   --encre-faible:#64788E;
   --pictool-txt: #8A5200;
   --comon-txt:   #116235;
+  --timeon-txt:  #5B3FC4;
   --ombre: 0 6px 18px rgba(22, 32, 43, .12);
   color-scheme: light;
 }
@@ -172,8 +181,10 @@ a { color: inherit; }
   color: var(--encre-doux);
 }
 
-/* La clé de Fitzgerald, en bande : c'est le code couleur que les deux
-   applications partagent, pas une décoration. */
+/* La clé de Fitzgerald, en bande : c'est le code couleur que Pictool et
+   Com'On partagent, pas une décoration. Time'On ne s'en sert pas — il n'a
+   pas de vocabulaire à classer — d'où « Pictool et Com'On » plutôt que
+   « les trois ». */
 .cle { display: flex; height: 10px; }
 .cle span { flex: 1 1 0; transform-origin: bottom; }
 @keyframes pousse { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
@@ -189,7 +200,7 @@ a { color: inherit; }
   .cle span:nth-child(8) { animation-delay: .35s }
 }
 
-/* ───────────── Les deux applications ───────────── */
+/* ───────────── Les trois applications ───────────── */
 .grille-apps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -214,6 +225,7 @@ a { color: inherit; }
 .app h2 { font-size: clamp(1.45rem, 3.6vw, 1.75rem); letter-spacing: -.02em; }
 .app-pictool h2 { color: var(--pictool-txt); }
 .app-comon h2 { color: var(--comon-txt); }
+.app-timeon h2 { color: var(--timeon-txt); }
 .app-slogan {
   font-size: .74rem;
   font-weight: 600;
@@ -259,10 +271,11 @@ a { color: inherit; }
 
 .app-pictool .ouvrir { background: var(--pictool-2); color: var(--sur-orange); }
 .app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
+.app-timeon .ouvrir { background: var(--timeon-1); color: var(--sur-violet); }
 .ouvrir svg { flex: none; }
 .usage { font-size: .84rem; color: var(--encre-faible); }
 
-/* ───────────── Ce qui vaut pour les deux ───────────── */
+/* ───────────── Ce qui vaut pour les trois ───────────── */
 .commun { background: var(--barre); border-block: 1px solid var(--bord); }
 .titre-section { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.015em; }
 .regles {
@@ -321,7 +334,9 @@ a { color: inherit; }
       <div class="marque">
         <!-- La marque Com'Pass : la bulle de parole fait cadran de boussole. Le dégradé
              part du magenta où commence Pictool et finit sur le cyan où finit Com'On,
-             et l'aiguille porte une application par moitié : nord Pictool, sud Com'On. -->
+             et l'aiguille porte une application par moitié : nord Pictool, sud Com'On.
+             Le violet du milieu, lui, n'attendait personne : c'est devenu celui de
+             Time'On, troisième application, qui se place entre les deux autres. -->
         <span class="marque-logo" aria-hidden="true">
           <svg viewBox="0 0 32 32" focusable="false">
             <defs>
@@ -354,10 +369,11 @@ a { color: inherit; }
     </div>
 
     <p class="sur-titre">Applications web · libres d'accès</p>
-    <h1>Fabriquer les supports, donner la parole.</h1>
+    <h1>Fabriquer les supports, donner la parole, montrer le temps.</h1>
     <p class="chapo">
-      Deux applications qui travaillent les pictogrammes ARASAAC, chacune de son côté :
-      l'une fabrique et imprime les supports visuels, l'autre parle à voix haute.
+      Trois applications qui travaillent les pictogrammes ARASAAC, chacune de son côté :
+      la première fabrique et imprime les supports visuels, la deuxième parle à voix haute,
+      la troisième montre le temps qui reste et ce qui vient après.
       Pour toute personne qui en a besoin, et pour celles qui l'accompagnent.
       Rien à installer, aucun compte à créer.
     </p>
@@ -458,20 +474,57 @@ a { color: inherit; }
         </div>
       </article>
 
+      <article class="app app-timeon">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-timeon-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6B4FD0"/>
+              <stop offset="1" stop-color="#52C6EA"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#g-timeon-carte)"/>
+          <circle cx="16" cy="16" r="9.3" fill="#fff"/>
+          <path d="M16 16 L16 6.7 A9.3 9.3 0 1 1 7.95 20.65 Z" fill="#6B4FD0"/>
+        </svg>
+        <div>
+          <h2>Time'On</h2>
+          <p class="app-slogan">Montrer le temps qui reste</p>
+        </div>
+        <p class="app-texte">
+          Un disque se vide, et au centre le pictogramme de ce qui vient après.
+          Les minuteurs disent combien de temps ; celui-ci dit aussi quoi ensuite.
+        </p>
+        <ul class="puces">
+          <li>Durées préparées</li>
+          <li>Le temps en image</li>
+          <li>Silence, son doux ou vibration</li>
+          <li>L'écran reste allumé</li>
+        </ul>
+        <div class="app-bas">
+          <a class="ouvrir" href="https://julienverstraet.github.io/timeon/">
+            Ouvrir Time'On
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="usage">On appuie sur une durée, le disque se vide jusqu'à « fini ».</p>
+        </div>
+      </article>
+
     </div>
   </section>
 
   <section class="bande commun">
     <div class="contenu">
-      <h2 class="titre-section">Ce qui vaut pour les deux</h2>
+      <h2 class="titre-section">Ce qui vaut pour les trois</h2>
       <ul class="regles">
         <li>
           <b>Rien à installer</b>
-          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les deux applications tournent partout. Aucun compte, aucun mot de passe.</span>
+          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les trois applications tournent partout. Aucun compte, aucun mot de passe.</span>
         </li>
         <li>
           <b>Internet seulement pour chercher</b>
-          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF et la voix fonctionnent hors ligne.</span>
+          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix et le minuteur fonctionnent hors ligne.</span>
         </li>
         <li>
           <b>Les photos ne partent nulle part</b>
@@ -514,7 +567,7 @@ a { color: inherit; }
       distribue sous licence Creative Commons (BY-NC-SA).
     </p>
     <p>
-      Com'Pass réunit deux applications libres d'accès, pour les professionnels comme pour
+      Com'Pass réunit trois applications libres d'accès, pour les professionnels comme pour
       les familles. Conçues par Julien, éducateur spécialisé — développées avec l'assistance
       de Claude (Anthropic).
     </p>
