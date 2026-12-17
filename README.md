@@ -54,4 +54,25 @@ l'[Atelier Triay](https://github.com/ateliertriay/bricolage), et **Inter**, par 
 chaque fichier, comme cette licence l'exige.
 
 Conçu par Julien, éducateur spécialisé — développé avec l'assistance de Claude
-(Anthropic). Code sous licence MIT, voir [LICENSE](LICENSE).
+(Anthropic).
+
+## Licence
+
+Le code de ce dépôt est sous licence **MIT**, au nom de Julien Verstraet — voir
+[LICENSE](LICENSE). N'importe qui peut l'utiliser, l'héberger, le modifier et le
+redistribuer, sans rien demander ni rien devoir ; en contrepartie il est fourni
+sans garantie.
+
+Deux éléments de ce dépôt ne sont pas couverts par cette licence :
+
+- **Bricolage Grotesque** (`polices/BricolageGrotesque-*.woff2`), par l'Atelier
+  Triay, sous SIL Open Font License 1.1 ;
+- **Inter** (`polices/Inter-*.woff2`), par le projet Inter, sous SIL Open Font
+  License 1.1.
+
+Le texte de ces deux licences accompagne les fichiers dans `polices/`, comme
+l'OFL l'exige, et doit être conservé en cas de redistribution.
+
+Com'Pass n'affiche aucun pictogramme : c'est une page de présentation. Ceux
+qu'utilisent les applications de la suite proviennent d'ARASAAC et restent sous
+CC BY-NC-SA, comme indiqué dans les crédits ci-dessus.
