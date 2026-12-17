@@ -26,7 +26,8 @@ La page d'accueil en montre la légende complète.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La page entière : styles et script en ligne. Seule dépendance externe, la feuille Google Fonts. |
+| `index.html` | La page entière : styles et script en ligne. **Aucune dépendance externe.** |
+| `polices/` | Bricolage Grotesque et Inter, hébergées ici, avec leurs licences OFL. |
 | `compass-logo.svg` | La marque Com'Pass, en fichier autonome. La page embarque la même image en SVG en ligne, pour l'en-tête et le favicon. |
 
 Pour travailler dessus, ouvrez `index.html` dans un navigateur : il n'y a rien à
@@ -44,6 +45,13 @@ suffit ; la mise à jour est visible au bout d'une minute environ.
 Les symboles pictographiques utilisés sont la propriété du Gouvernement d'Aragon
 et ont été créés par Sergio Palao pour [ARASAAC](https://arasaac.org), qui les
 distribue sous licence Creative Commons (BY-NC-SA).
+
+Les polices sont hébergées dans `polices/` plutôt qu'appelées chez un tiers, pour
+que la page ne fasse aucune requête extérieure. **Bricolage Grotesque**, par
+l'[Atelier Triay](https://github.com/ateliertriay/bricolage), et **Inter**, par le
+[projet Inter](https://github.com/rsms/inter), sont toutes deux distribuées sous
+[SIL Open Font License 1.1](https://openfontlicense.org) — dont le texte accompagne
+chaque fichier, comme cette licence l'exige.
 
 Conçu par Julien, éducateur spécialisé — développé avec l'assistance de Claude
 (Anthropic). Code sous licence MIT, voir [LICENSE](LICENSE).
