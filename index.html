@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2733">
-<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, et Time'On, pour montrer combien de temps il reste. Rien à installer, aucun compte.">
+<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, Time'On, pour montrer combien de temps il reste, et Calm'On, trois jouets à toucher. Rien à installer, aucun compte.">
 <title>Com'Pass</title>
 <!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
      et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
@@ -23,7 +23,7 @@ img { max-width: 100%; }
 
 /* Mise en page : un masthead sombre fermé par la clé de Fitzgerald en bande
    pleine largeur, puis deux panneaux d'accès côte à côte (empilés sur
-   téléphone), puis les règles communes aux trois applications.
+   téléphone), puis les règles communes aux quatre applications.
    Thème sombre par défaut, comme Pictool, Com'On et Time'On. */
 :root {
   --fond:        #1D2733;
@@ -45,13 +45,19 @@ img { max-width: 100%; }
      déjà le cas dans le logo avant que l'application existe. */
   --timeon-1:    #6B4FD0;
   --timeon-2:    #52C6EA;
+  /* Calm'On : un bleu ardoise franchement moins saturé que les trois autres.
+     La carte de l'application calme est celle qui crie le moins. */
+  --calmon-1:    #4A6E99;
+  --calmon-2:    #A8C4DE;
   /* La même couleur posée en texte, selon le fond. */
   --pictool-txt: #FFC56B;
   --comon-txt:   #8FE5B4;
   --timeon-txt:  #B9A9FF;
+  --calmon-txt:  #A8C4DE;
   --sur-orange:  #16202B;
   --sur-vert:    #FFFFFF;
   --sur-violet:  #FFFFFF;
+  --sur-bleu:    #FFFFFF;
 
   --ombre: 0 6px 18px rgba(0, 0, 0, .45);
   --rayon: 16px;
@@ -74,6 +80,7 @@ img { max-width: 100%; }
     --pictool-txt: #8A5200;
     --comon-txt:   #116235;
     --timeon-txt:  #5B3FC4;
+    --calmon-txt:  #35557A;
     --ombre: 0 6px 18px rgba(22, 32, 43, .12);
     color-scheme: light;
   }
@@ -90,6 +97,7 @@ img { max-width: 100%; }
   --pictool-txt: #8A5200;
   --comon-txt:   #116235;
   --timeon-txt:  #5B3FC4;
+  --calmon-txt:  #35557A;
   --ombre: 0 6px 18px rgba(22, 32, 43, .12);
   color-scheme: light;
 }
@@ -200,7 +208,7 @@ a { color: inherit; }
   .cle span:nth-child(8) { animation-delay: .35s }
 }
 
-/* ───────────── Les trois applications ───────────── */
+/* ───────────── Les quatre applications ───────────── */
 .grille-apps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -226,6 +234,7 @@ a { color: inherit; }
 .app-pictool h2 { color: var(--pictool-txt); }
 .app-comon h2 { color: var(--comon-txt); }
 .app-timeon h2 { color: var(--timeon-txt); }
+.app-calmon h2 { color: var(--calmon-txt); }
 .app-slogan {
   font-size: .74rem;
   font-weight: 600;
@@ -272,10 +281,11 @@ a { color: inherit; }
 .app-pictool .ouvrir { background: var(--pictool-2); color: var(--sur-orange); }
 .app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
 .app-timeon .ouvrir { background: var(--timeon-1); color: var(--sur-violet); }
+.app-calmon .ouvrir { background: var(--calmon-1); color: var(--sur-bleu); }
 .ouvrir svg { flex: none; }
 .usage { font-size: .84rem; color: var(--encre-faible); }
 
-/* ───────────── Ce qui vaut pour les trois ───────────── */
+/* ───────────── Ce qui vaut pour les quatre ───────────── */
 .commun { background: var(--barre); border-block: 1px solid var(--bord); }
 .titre-section { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.015em; }
 .regles {
@@ -369,11 +379,12 @@ a { color: inherit; }
     </div>
 
     <p class="sur-titre">Applications web · libres d'accès</p>
-    <h1>Fabriquer les supports, donner la parole, montrer le temps.</h1>
+    <h1>Fabriquer les supports, donner la parole, montrer le temps, jouer du bout des doigts.</h1>
     <p class="chapo">
-      Trois applications qui travaillent les pictogrammes ARASAAC, chacune de son côté :
-      la première fabrique et imprime les supports visuels, la deuxième parle à voix haute,
-      la troisième montre le temps qui reste et ce qui vient après.
+      Quatre applications, chacune de son côté : la première fabrique et imprime les
+      supports visuels, la deuxième parle à voix haute, la troisième montre le temps qui
+      reste et ce qui vient après, la quatrième pose trois jouets sous les doigts.
+      Les trois premières travaillent les pictogrammes ARASAAC ; la dernière n'a besoin de rien.
       Pour toute personne qui en a besoin, et pour celles qui l'accompagnent.
       Rien à installer, aucun compte à créer.
     </p>
@@ -511,20 +522,61 @@ a { color: inherit; }
         </div>
       </article>
 
+      <article class="app app-calmon">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4A6E99"/>
+              <stop offset="1" stop-color="#A8C4DE"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/>
+          <circle cx="16" cy="16" r="9.3" fill="#fff"/>
+          <path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/>
+          <circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/>
+          <circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/>
+          <circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/>
+        </svg>
+        <div>
+          <h2>Calm'On</h2>
+          <p class="app-slogan">Jouer du bout des doigts</p>
+        </div>
+        <p class="app-texte">
+          Du sable qui tombe, des bulles qui crèvent, de la couleur qui tourbillonne.
+          On touche, ça répond. Il n'y a rien à gagner, rien à finir, et rien qui
+          s'arrête tout seul.
+        </p>
+        <ul class="puces">
+          <li>Sable, bulles, fluide</li>
+          <li>Aucun score, aucune fin</li>
+          <li>Son et vibration réglables</li>
+          <li>Fonctionne hors ligne</li>
+        </ul>
+        <div class="app-bas">
+          <a class="ouvrir" href="https://julienverstraet.github.io/calmon/">
+            Ouvrir Calm'On
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="usage">On pose le doigt, la matière répond.</p>
+        </div>
+      </article>
+
     </div>
   </section>
 
   <section class="bande commun">
     <div class="contenu">
-      <h2 class="titre-section">Ce qui vaut pour les trois</h2>
+      <h2 class="titre-section">Ce qui vaut pour les quatre</h2>
       <ul class="regles">
         <li>
           <b>Rien à installer</b>
-          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les trois applications tournent partout. Aucun compte, aucun mot de passe.</span>
+          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les quatre applications tournent partout. Aucun compte, aucun mot de passe.</span>
         </li>
         <li>
           <b>Internet seulement pour chercher</b>
-          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix et le minuteur fonctionnent hors ligne.</span>
+          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix et le minuteur fonctionnent hors ligne. Calm'On, lui, ne demande jamais rien au réseau.</span>
         </li>
         <li>
           <b>Les photos ne partent nulle part</b>
@@ -567,7 +619,7 @@ a { color: inherit; }
       distribue sous licence Creative Commons (BY-NC-SA).
     </p>
     <p>
-      Com'Pass réunit trois applications libres d'accès, pour les professionnels comme pour
+      Com'Pass réunit quatre applications libres d'accès, pour les professionnels comme pour
       les familles. Conçues par Julien, éducateur spécialisé — développées avec l'assistance
       de Claude (Anthropic).
     </p>
