@@ -22,13 +22,20 @@ SOFTWARE.
 
 ---
 
-Cette licence porte sur le code de Pictool.
+Cette licence porte sur le code de la page d'accueil Com'Pass.
 
-Les pictogrammes affichés par l'application proviennent d'ARASAAC
-(https://arasaac.org) et restent soumis à leur propre licence, Creative
-Commons BY-NC-SA : usage non commercial, attribution obligatoire, partage
-dans les mêmes conditions. L'application ne contient aucun pictogramme ; elle
-les télécharge au moment de la recherche.
+Com'Pass n'affiche aucun pictogramme : c'est une page de présentation, qui
+renvoie vers les applications de la suite. Les pictogrammes que celles-ci
+utilisent proviennent d'ARASAAC (https://arasaac.org) et restent soumis à
+leur propre licence, Creative Commons BY-NC-SA.
 
-La bibliothèque jsPDF embarquée (lib/jspdf.umd.min.js) est également sous
-licence MIT ; sa mention de copyright est conservée en tête du fichier.
+Deux polices de caractères sont hébergées dans ce dépôt et ne sont pas
+couvertes par la licence MIT ci-dessus :
+
+- Bricolage Grotesque (polices/BricolageGrotesque-*.woff2), par l'Atelier
+  Triay, sous SIL Open Font License 1.1 ;
+- Inter (polices/Inter-*.woff2), par le projet Inter, sous SIL Open Font
+  License 1.1.
+
+Le texte de ces deux licences accompagne les fichiers dans polices/, comme
+l'OFL l'exige, et doit être conservé en cas de redistribution.
