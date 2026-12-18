@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2733">
-<meta name="description" content="Com'Pass réunit Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, Time'On, pour montrer le temps qui reste et la suite de la journée, et Calm'On, trois jouets à toucher. Rien à installer, aucun compte.">
+<meta name="description" content="Com'Pass réunit trois outils — Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, Time'On, pour montrer le temps qui reste et la suite de la journée — et deux applications de jeux : Calm'On, trois jouets à toucher, et Fun'On, conduire une rame de métro. Rien à installer, aucun compte.">
 <title>Com'Pass</title>
 <!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
      et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
@@ -70,7 +70,8 @@ img { max-width: 100%; }
 
 /* Mise en page : un masthead sombre fermé par la clé de Fitzgerald en bande
    pleine largeur, puis deux panneaux d'accès côte à côte (empilés sur
-   téléphone), puis les règles communes aux quatre applications.
+   téléphone), les deux jeux dans un groupe à part en bas, puis les règles
+   communes aux cinq applications.
    Thème sombre par défaut, comme Pictool, Com'On et Time'On. */
 :root {
   --fond:        #1D2733;
@@ -96,15 +97,22 @@ img { max-width: 100%; }
      La carte de l'application calme est celle qui crie le moins. */
   --calmon-1:    #4A6E99;
   --calmon-2:    #A8C4DE;
+  /* Fun'On est la contrepartie chaude de Calm'On : les deux cartes du groupe
+     des jeux se répondent, froid et chaud, calme et plaisir. L'argument n'est
+     pas décoratif — c'est ce qui fait lire le groupe comme une paire. */
+  --funon-1:     #D64541;
+  --funon-2:     #FFB38A;
   /* La même couleur posée en texte, selon le fond. */
   --pictool-txt: #FFC56B;
   --comon-txt:   #8FE5B4;
   --timeon-txt:  #B9A9FF;
   --calmon-txt:  #A8C4DE;
+  --funon-txt:   #FFB38A;
   --sur-orange:  #16202B;
   --sur-vert:    #FFFFFF;
   --sur-violet:  #FFFFFF;
   --sur-bleu:    #FFFFFF;
+  --sur-rouge:   #FFFFFF;
 
   --ombre: 0 6px 18px rgba(0, 0, 0, .45);
   --rayon: 16px;
@@ -128,6 +136,7 @@ img { max-width: 100%; }
     --comon-txt:   #116235;
     --timeon-txt:  #5B3FC4;
     --calmon-txt:  #35557A;
+    --funon-txt:   #A8322E;
     --ombre: 0 6px 18px rgba(22, 32, 43, .12);
     color-scheme: light;
   }
@@ -145,6 +154,7 @@ img { max-width: 100%; }
   --comon-txt:   #116235;
   --timeon-txt:  #5B3FC4;
   --calmon-txt:  #35557A;
+  --funon-txt:   #A8322E;
   --ombre: 0 6px 18px rgba(22, 32, 43, .12);
   color-scheme: light;
 }
@@ -255,7 +265,7 @@ a { color: inherit; }
   .cle span:nth-child(8) { animation-delay: .35s }
 }
 
-/* ───────────── Les quatre applications ───────────── */
+/* ───────────── Les cinq applications ───────────── */
 .grille-apps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -282,6 +292,7 @@ a { color: inherit; }
 .app-comon h2 { color: var(--comon-txt); }
 .app-timeon h2 { color: var(--timeon-txt); }
 .app-calmon h2 { color: var(--calmon-txt); }
+.app-funon h2 { color: var(--funon-txt); }
 .app-slogan {
   font-size: .74rem;
   font-weight: 600;
@@ -329,10 +340,17 @@ a { color: inherit; }
 .app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
 .app-timeon .ouvrir { background: var(--timeon-1); color: var(--sur-violet); }
 .app-calmon .ouvrir { background: var(--calmon-1); color: var(--sur-bleu); }
+.app-funon .ouvrir { background: var(--funon-1); color: var(--sur-rouge); }
 .ouvrir svg { flex: none; }
 .usage { font-size: .84rem; color: var(--encre-faible); }
 
-/* ───────────── Ce qui vaut pour les quatre ───────────── */
+/* Le groupe des jeux : un filet, et rien de plus. Les deux cartes sont les
+   mêmes que les autres — ce qui les met à part, c'est leur place en bas de
+   page et le titre qui les introduit, pas un traitement graphique qui les
+   ferait passer pour une autre sorte d'objet. */
+.jeux { border-top: 1px solid var(--bord); }
+
+/* ───────────── Ce qui vaut pour les cinq ───────────── */
 .commun { background: var(--barre); border-block: 1px solid var(--bord); }
 .titre-section { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.015em; }
 .regles {
@@ -426,12 +444,13 @@ a { color: inherit; }
     </div>
 
     <p class="sur-titre">Applications web · libres d'accès</p>
-    <h1>Fabriquer les supports, donner la parole, montrer le temps, jouer du bout des doigts.</h1>
+    <h1>Fabriquer les supports, donner la parole, montrer le temps — et deux applications pour jouer.</h1>
     <p class="chapo">
-      Quatre applications, chacune de son côté : la première fabrique et imprime les
-      supports visuels, la deuxième parle à voix haute, la troisième montre le temps qui
-      reste et la suite de la journée, la quatrième pose trois jouets sous les doigts.
-      Les trois premières travaillent les pictogrammes ARASAAC ; la dernière n'a besoin de rien.
+      Cinq applications, chacune de son côté. Trois outils d'abord : le premier fabrique
+      et imprime les supports visuels, le deuxième parle à voix haute, le troisième montre
+      le temps qui reste et la suite de la journée. Puis deux jeux : l'un pose trois jouets
+      sous les doigts, l'autre fait conduire une rame de métro sur un réseau qu'on invente.
+      Les trois outils travaillent les pictogrammes ARASAAC ; les deux jeux n'ont besoin de rien.
       Pour toute personne qui en a besoin, et pour celles qui l'accompagnent.
       Rien à installer, aucun compte à créer.
     </p>
@@ -571,6 +590,28 @@ a { color: inherit; }
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <!-- ───────────── Le groupe des jeux ─────────────
+       Calm'On et Fun'On sont mis à part, et en bas, parce qu'ils ne sont pas
+       du même ordre que les trois premières : on n'ouvre pas un jeu pour
+       préparer quelque chose. Les ranger parmi les outils ferait chercher un
+       usage là où il n'y en a pas, et c'est précisément ce qu'ils n'ont pas à
+       avoir. -->
+  <section class="bande jeux">
+    <div class="contenu">
+      <h2 class="titre-section">Il y a aussi des jeux</h2>
+      <p class="app-texte" style="margin-top:.6rem">
+        Les trois applications du haut sont des outils : on s'en sert pour
+        préparer, pour parler, pour montrer le temps. Les deux qui suivent sont
+        des jeux — on les ouvre pour le plaisir, pas pour préparer quoi que ce
+        soit. Mêmes règles : rien à installer, aucun compte, aucune donnée qui
+        sort de l'appareil. Et aucune des deux ne se gagne ni ne se perd.
+      </p>
+
+      <div class="grille-apps" style="margin-top:1.75rem">
+
       <article class="app app-calmon">
         <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <defs>
@@ -612,20 +653,63 @@ a { color: inherit; }
         </div>
       </article>
 
+      <article class="app app-funon">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-funon-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D64541"/>
+              <stop offset="1" stop-color="#FFB38A"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#g-funon-carte)"/>
+          <rect x="8.5" y="6.4" width="15" height="15.4" rx="5.2" fill="#fff"/>
+          <rect x="10.9" y="8.9" width="10.2" height="5.8" rx="2.2" fill="#D64541"/>
+          <circle cx="12.7" cy="18.5" r="1.45" fill="#D64541"/>
+          <circle cx="19.3" cy="18.5" r="1.45" fill="#D64541"/>
+          <rect x="6.8" y="24.1" width="18.4" height="1.9" rx=".95" fill="#fff"/>
+        </svg>
+        <div>
+          <h2>Fun'On</h2>
+          <p class="app-slogan">Conduire et construire</p>
+        </div>
+        <p class="app-texte">
+          Conduire une rame de métro sur un réseau inventé, qu'on peut renommer,
+          agrandir et refaire à son idée. Il y a un but — le terminus — et on voit
+          toujours combien il reste de stations. On ne peut pas perdre : les portes
+          s'ouvrent même mal arrêté.
+        </p>
+        <ul class="puces">
+          <li>Trois façons de conduire</li>
+          <li>Un réseau qu'on renomme</li>
+          <li>Aucun score, aucun échec</li>
+          <li>Fonctionne hors ligne</li>
+        </ul>
+        <div class="app-bas">
+          <a class="ouvrir" href="https://julienverstraet.github.io/funon/">
+            Ouvrir Fun'On
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="usage">On pousse la manette, la rame part.</p>
+        </div>
+      </article>
+
+      </div>
     </div>
   </section>
 
   <section class="bande commun">
     <div class="contenu">
-      <h2 class="titre-section">Ce qui vaut pour les quatre</h2>
+      <h2 class="titre-section">Ce qui vaut pour les cinq</h2>
       <ul class="regles">
         <li>
           <b>Rien à installer</b>
-          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les quatre applications tournent partout. Aucun compte, aucun mot de passe.</span>
+          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les cinq applications tournent partout. Aucun compte, aucun mot de passe.</span>
         </li>
         <li>
           <b>Internet seulement pour chercher</b>
-          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix, le minuteur et la journée fonctionnent hors ligne. Calm'On, lui, ne demande jamais rien au réseau.</span>
+          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix, le minuteur et la journée fonctionnent hors ligne. Les deux jeux, eux, ne demandent jamais rien au réseau.</span>
         </li>
         <li>
           <b>Les photos ne partent nulle part</b>
@@ -668,7 +752,7 @@ a { color: inherit; }
       distribue sous licence Creative Commons (BY-NC-SA).
     </p>
     <p>
-      Com'Pass réunit quatre applications libres d'accès, pour les professionnels comme pour
+      Com'Pass réunit cinq applications libres d'accès, pour les professionnels comme pour
       les familles. Conçues par Julien, éducateur spécialisé — développées avec l'assistance
       de Claude (Anthropic).
     </p>
