@@ -168,10 +168,27 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+
+  /* Pas de zoom par double tape. Sur un iPhone, deux tapes rapprochées
+     grossissent l'écran autour du point touché — et sur une page qui
+     n'est qu'une rangée de portes à pousser, hésiter entre deux
+     applications suffit à les déclencher.
+
+     « manipulation » autorise le défilement et le PINCEMENT et ne
+     retire que les gestes en plus, dont le double-tape : le zoom à deux
+     doigts reste disponible, et c'est celui sur lequel on compte pour
+     grossir. Ce n'est pas « user-scalable=no », qui l'interdirait.
+
+     La même règle est dans les cinq applications. */
+  touch-action: manipulation;
 }
 h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.08; text-wrap: balance; margin: 0; }
 p { margin: 0; }
 a { color: inherit; }
+
+/* Redit sur les cibles : touch-action ne s'hérite pas, c'est l'élément
+   touché et ses parents que le navigateur regarde. */
+a, button, label, input, select { touch-action: manipulation; }
 
 .contenu {
   width: 100%;

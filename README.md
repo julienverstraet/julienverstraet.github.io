@@ -66,6 +66,12 @@ Les trois outils sont dans la première grille, les deux jeux dans un groupe à
 part en bas de page. Un groupe « jeux » n'a été créé qu'avec sa deuxième carte :
 avec une seule, il n'aurait rien voulu dire.
 
+**Pas de zoom par double tape**, ici comme dans les cinq applications. Sur un
+iPhone, deux tapes rapprochées grossissent la page autour du point touché, et
+sur une page qui n'est qu'une rangée de portes à pousser, hésiter entre deux
+applications suffit à les déclencher. `touch-action: manipulation` retire ce
+seul geste ; le zoom à deux doigts reste, et c'est lui qui sert à grossir.
+
 **Le sous-titre d'une application s'écrit à deux endroits** : sur sa carte ici,
 et dans le `<small>` de son propre en-tête, dans un autre dépôt — et rien ne
 tient les deux ensemble. C'est comme cela que Time'On s'est retrouvé avec deux
