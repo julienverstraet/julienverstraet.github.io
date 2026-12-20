@@ -62,7 +62,6 @@
 /* Remise à zéro minimale : la plateforme d'artifacts la fournissait, une page
    servie telle quelle doit la porter elle-même. */
 :root {
-  padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 body { margin: 0; }
@@ -203,7 +202,6 @@ a, button, label, input, select { touch-action: manipulation; }
 .masthead {
   background: linear-gradient(170deg, var(--barre) 0%, var(--fond) 100%);
   border-bottom: 1px solid var(--bord);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
   padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
   padding-bottom: 0;
 }
@@ -659,14 +657,8 @@ a, button, label, input, select { touch-action: manipulation; }
        avoir. -->
   <section class="bande jeux">
     <div class="contenu">
-      <h2 class="titre-section">Il y a aussi des jeux</h2>
-      <p class="app-texte" style="margin-top:.6rem">
-        Les trois applications du haut sont des outils : on s'en sert pour
-        préparer, pour parler, pour montrer le temps. Les deux qui suivent sont
-        des jeux — on les ouvre pour le plaisir, pas pour préparer quoi que ce
-        soit. Mêmes règles : rien à installer, aucun compte, aucune donnée qui
-        sort de l'appareil. Et aucune des deux ne se gagne ni ne se perd.
-      </p>
+      <h2 class="titre-section">Les jeux</h2>
+      <p class="app-texte" style="margin-top:.6rem">Joue à ton rythme, sans score ni limite de temps.</p>
 
       <div class="grille-apps" style="margin-top:1.75rem">
 
@@ -692,15 +684,10 @@ a, button, label, input, select { touch-action: manipulation; }
           <p class="app-slogan">Jouer du bout des doigts</p>
         </div>
         <p class="app-texte">
-          Du sable qui tombe, des bulles qu'on éclate, de la couleur qui tourbillonne.
-          On touche, ça répond. Il n'y a rien à gagner, rien à finir, et rien qui
-          s'arrête tout seul.
+          Fais couler le sable, éclate les bulles ou mélange les couleurs.
         </p>
         <ul class="puces">
-          <li>Sable, bulles, fluide</li>
-          <li>Aucun score, aucune fin</li>
-          <li>Son et vibration réglables</li>
-          <li>Fonctionne hors ligne</li>
+          <li>Son et vibrations réglables</li>
         </ul>
         <div class="app-bas">
           <a class="ouvrir" href="https://julienverstraet.github.io/calmon/">
@@ -709,7 +696,6 @@ a, button, label, input, select { touch-action: manipulation; }
               <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <p class="usage">On pose le doigt, la matière répond.</p>
         </div>
       </article>
 
@@ -735,16 +721,10 @@ a, button, label, input, select { touch-action: manipulation; }
           <p class="app-slogan">Conduire et construire</p>
         </div>
         <p class="app-texte">
-          Conduire une rame de métro sur un réseau inventé, qu'on peut renommer,
-          agrandir et refaire à son idée. Il y a un but — le terminus — et on voit
-          toujours combien il reste de stations. On ne peut pas perdre : les portes
-          s'ouvrent même mal arrêté.
+          Conduis le métro ou laisse la rame avancer toute seule. Ajoute et renomme des stations.
         </p>
         <ul class="puces">
-          <li>Trois façons de conduire</li>
-          <li>Un réseau qu'on renomme</li>
-          <li>Aucun score, aucun échec</li>
-          <li>Fonctionne hors ligne</li>
+          <li>Trois modes de conduite</li>
         </ul>
         <div class="app-bas">
           <a class="ouvrir" href="https://julienverstraet.github.io/funon/">
@@ -753,7 +733,6 @@ a, button, label, input, select { touch-action: manipulation; }
               <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <p class="usage">On pousse la manette, la rame part.</p>
         </div>
       </article>
 
