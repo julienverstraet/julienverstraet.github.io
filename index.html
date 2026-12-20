@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2733">
-<meta name="description" content="Com'Pass réunit trois outils — Pictool, pour fabriquer et imprimer des supports visuels, Com'On, pour parler avec des pictogrammes, Time'On, pour montrer le temps qui reste et la suite de la journée — et deux applications de jeux : Calm'On, trois jouets à toucher, et Fun'On, conduire une rame de métro. Rien à installer, aucun compte.">
+<meta name="description" content="Com'Pass réunit cinq applications gratuites pour parler avec des images, créer des supports visuels, suivre le temps et jouer. Sans compte ni installation.">
 <title>Com'Pass</title>
 <!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
      et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
@@ -59,381 +59,176 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Remise à zéro minimale : la plateforme d'artifacts la fournissait, une page
-   servie telle quelle doit la porter elle-même. */
+/* Les teintes de chaque application restent lisibles sur les deux fonds. */
 :root {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-body { margin: 0; }
-img { max-width: 100%; }
-
-/* Mise en page : un masthead sombre fermé par la clé de Fitzgerald en bande
-   pleine largeur, puis deux panneaux d'accès côte à côte (empilés sur
-   téléphone), les deux jeux dans un groupe à part en bas, puis les règles
-   communes aux cinq applications.
-   Thème sombre par défaut, comme Pictool, Com'On et Time'On. */
-:root {
-  --fond:        #1D2733;
-  --plateau:     #2B3847;
-  --barre:       #22303F;
-  --bord:        #3A4A5E;
-  --bord-fort:   #55687F;
-  --encre:       #F2F6FA;
-  --encre-doux:  #A9BCD2;
-  --encre-faible:#8FA3BA;
-
-  /* Couleurs de marque : fixes dans les deux thèmes, comme dans les apps. */
-  --pictool-1:   #A73A64;
-  --pictool-2:   #ED8B00;
-  --comon-1:     #1C9C4D;
-  --comon-2:     #52C6EA;
-  /* Time'On reprend le violet du milieu du dégradé de la boussole : il se
-     place entre le magenta de Pictool et le cyan de Com'On, ce qui était
-     déjà le cas dans le logo avant que l'application existe. */
-  --timeon-1:    #6B4FD0;
-  --timeon-2:    #52C6EA;
-  /* Calm'On : un bleu ardoise franchement moins saturé que les trois autres.
-     La carte de l'application calme est celle qui crie le moins. */
-  --calmon-1:    #4A6E99;
-  --calmon-2:    #A8C4DE;
-  /* Fun'On est la contrepartie chaude de Calm'On : les deux cartes du groupe
-     des jeux se répondent, froid et chaud, calme et plaisir. L'argument n'est
-     pas décoratif — c'est ce qui fait lire le groupe comme une paire. */
-  --funon-1:     #D64541;
-  --funon-2:     #FFB38A;
-  /* La même couleur posée en texte, selon le fond. */
-  --pictool-txt: #FFC56B;
-  --comon-txt:   #8FE5B4;
-  --timeon-txt:  #B9A9FF;
-  --calmon-txt:  #A8C4DE;
-  --funon-txt:   #FFB38A;
-  --sur-orange:  #16202B;
-  --sur-vert:    #FFFFFF;
-  --sur-violet:  #FFFFFF;
-  --sur-bleu:    #FFFFFF;
-  --sur-rouge:   #FFFFFF;
-
-  --ombre: 0 6px 18px rgba(0, 0, 0, .45);
-  --rayon: 16px;
-
-  --titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --texte: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
   color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --fond:        #EEF2F6;
-    --plateau:     #FFFFFF;
-    --barre:       #E3EBF3;
-    --bord:        #C8D4E0;
-    --bord-fort:   #AFC0D0;
-    --encre:       #16202B;
-    --encre-doux:  #51637A;
-    --encre-faible:#64788E;
-    --pictool-txt: #8A5200;
-    --comon-txt:   #116235;
-    --timeon-txt:  #5B3FC4;
-    --calmon-txt:  #35557A;
-    --funon-txt:   #A8322E;
-    --ombre: 0 6px 18px rgba(22, 32, 43, .12);
-    color-scheme: light;
-  }
+  --fond: #1D2733;
+  --plateau: #2B3847;
+  --barre: #22303F;
+  --bord: #45566B;
+  --encre: #F2F6FA;
+  --encre-doux: #B5C6D9;
+  --comon: #8FE5B4;
+  --pictool: #FFC56B;
+  --timeon: #C4B6FF;
+  --calmon: #A8C9EC;
+  --funon: #FFB38A;
+  --ombre: 0 3px 10px rgba(0, 0, 0, .18);
+  --titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --texte: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 :root[data-theme="light"] {
-  --fond:        #EEF2F6;
-  --plateau:     #FFFFFF;
-  --barre:       #E3EBF3;
-  --bord:        #C8D4E0;
-  --bord-fort:   #AFC0D0;
-  --encre:       #16202B;
-  --encre-doux:  #51637A;
-  --encre-faible:#64788E;
-  --pictool-txt: #8A5200;
-  --comon-txt:   #116235;
-  --timeon-txt:  #5B3FC4;
-  --calmon-txt:  #35557A;
-  --funon-txt:   #A8322E;
-  --ombre: 0 6px 18px rgba(22, 32, 43, .12);
   color-scheme: light;
+  --fond: #EEF2F6;
+  --plateau: #FFFFFF;
+  --barre: #FFFFFF;
+  --bord: #CEDAE6;
+  --encre: #16202B;
+  --encre-doux: #51637A;
+  --comon: #116B41;
+  --pictool: #955000;
+  --timeon: #5B3FC4;
+  --calmon: #355A83;
+  --funon: #AB3831;
+  --ombre: 0 3px 10px rgba(22, 32, 43, .06);
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
+  margin: 0;
   background: var(--fond);
   color: var(--encre);
-  font-family: var(--texte);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-
-  /* Pas de zoom par double tape. Sur un iPhone, deux tapes rapprochées
-     grossissent l'écran autour du point touché — et sur une page qui
-     n'est qu'une rangée de portes à pousser, hésiter entre deux
-     applications suffit à les déclencher.
-
-     « manipulation » autorise le défilement et le PINCEMENT et ne
-     retire que les gestes en plus, dont le double-tape : le zoom à deux
-     doigts reste disponible, et c'est celui sur lequel on compte pour
-     grossir. Ce n'est pas « user-scalable=no », qui l'interdirait.
-
-     La même règle est dans les cinq applications. */
+  font: 1rem/1.5 var(--texte);
+  overflow-wrap: anywhere;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   touch-action: manipulation;
 }
-h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.08; text-wrap: balance; margin: 0; }
-p { margin: 0; }
+a, button, summary { touch-action: manipulation; }
 a { color: inherit; }
-
-/* Redit sur les cibles : touch-action ne s'hérite pas, c'est l'élément
-   touché et ses parents que le navigateur regarde. */
-a, button, label, input, select { touch-action: manipulation; }
-
+:focus-visible { outline: 3px solid var(--timeon); outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+h1, h2, .marque-nom, .nom { font: 700 1.5rem/1.14 var(--titre); letter-spacing: -.025em; }
 .contenu {
-  width: 100%;
-  max-width: 1060px;
+  max-width: 1040px;
   margin-inline: auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.bande { padding-block: clamp(2.25rem, 5vw, 3.5rem); }
 
-/* ───────────── Masthead ───────────── */
-.masthead {
-  background: linear-gradient(170deg, var(--barre) 0%, var(--fond) 100%);
-  border-bottom: 1px solid var(--bord);
-  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
-  padding-bottom: 0;
-}
-.barre-haut { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
-.marque { display: flex; align-items: center; gap: .7rem; min-width: 0; }
-.marque-logo { display: flex; flex: none; }
-.marque-logo svg { width: 38px; height: 38px; border-radius: 10px; box-shadow: var(--ombre); display: block; }
-/* Le nom de la suite, et sa devise juste en dessous. */
-.marque-nom {
-  font-family: var(--titre);
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: -.01em;
-  min-width: 0;
-}
+.masthead { background: var(--barre); padding-top: env(safe-area-inset-top, 0px); }
+.barre-haut, .marque { display: flex; align-items: center; gap: 10px; }
+.barre-haut { justify-content: space-between; padding-block: 12px; }
+.marque-logo { width: 44px; flex: none; }
+.marque-logo svg { display: block; width: 100%; }
 .marque-nom small {
   display: block;
-  font-family: var(--texte);
-  font-weight: 500;
-  font-size: .72rem;
-  line-height: 1.3;
-  letter-spacing: .02em;
-  color: var(--encre-faible);
-}
-
-.btn-theme {
-  flex: none;
-  display: grid; place-items: center;
-  width: 40px; height: 40px;
-  border: 1px solid var(--bord-fort);
-  border-radius: 11px;
-  background: var(--plateau);
+  font: 500 .81rem/1.3 var(--texte);
+  letter-spacing: 0;
   color: var(--encre-doux);
+}
+.btn-theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--fond);
+  border: 1px solid var(--bord);
+  color: var(--encre);
+  border-radius: 50%;
   cursor: pointer;
 }
-.btn-theme:hover { color: var(--encre); border-color: var(--encre-faible); }
+.cle { display: flex; height: 4px; }
+.cle span { flex: 1; }
 
-.sur-titre {
-  margin-top: clamp(1.75rem, 5vw, 3rem);
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--encre-faible);
-}
-.masthead h1 {
-  margin-top: .6rem;
-  font-size: clamp(2.1rem, 6.5vw, 3.4rem);
-  letter-spacing: -.025em;
-  max-width: 24ch;
-}
-.chapo {
-  margin-top: 1rem;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  max-width: 58ch;
-  font-size: clamp(1.02rem, 2.4vw, 1.14rem);
-  color: var(--encre-doux);
-}
-
-/* La clé de Fitzgerald, en bande : c'est le code couleur que Pictool et
-   Com'On partagent, pas une décoration. Time'On ne s'en sert pas — il n'a
-   pas de vocabulaire à classer — d'où « Pictool et Com'On » plutôt que
-   « les trois ». */
-.cle { display: flex; height: 10px; }
-.cle span { flex: 1 1 0; transform-origin: bottom; }
-@keyframes pousse { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-@media (prefers-reduced-motion: no-preference) {
-  .cle span { animation: pousse .55s cubic-bezier(.2, .8, .2, 1) backwards; }
-  .cle span:nth-child(1) { animation-delay: .00s }
-  .cle span:nth-child(2) { animation-delay: .05s }
-  .cle span:nth-child(3) { animation-delay: .10s }
-  .cle span:nth-child(4) { animation-delay: .15s }
-  .cle span:nth-child(5) { animation-delay: .20s }
-  .cle span:nth-child(6) { animation-delay: .25s }
-  .cle span:nth-child(7) { animation-delay: .30s }
-  .cle span:nth-child(8) { animation-delay: .35s }
-}
-
-/* ───────────── Les cinq applications ───────────── */
-.grille-apps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
-  gap: 1.25rem;
-}
+main { text-align: center; padding-top: clamp(24px, 4.5vh, 52px); }
+h1 { font-size: clamp(1.65rem, 3.2vw, 2.25rem); }
+.chapo { color: var(--encre-doux); margin: 8px 0 24px; text-wrap: balance; }
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.app-comon { --accent: var(--comon); }
+.app-pictool { --accent: var(--pictool); }
+.app-timeon { --accent: var(--timeon); }
+.app-calmon { --accent: var(--calmon); }
+.app-funon { --accent: var(--funon); }
 .app {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1.25rem, 3vw, 1.85rem);
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  text-decoration: none;
+  line-height: 1.35;
+  border-radius: 18px;
   background: var(--plateau);
   border: 1px solid var(--bord);
-  border-radius: var(--rayon);
   box-shadow: var(--ombre);
-  transition: transform .18s ease, border-color .18s ease;
 }
-@media (prefers-reduced-motion: reduce) { .app { transition: none; } }
-.app:hover { transform: translateY(-2px); border-color: var(--bord-fort); }
-.app-logo { width: 46px; height: 46px; border-radius: 12px; display: block; }
-.app h2 { font-size: clamp(1.45rem, 3.6vw, 1.75rem); letter-spacing: -.02em; }
-.app-pictool h2 { color: var(--pictool-txt); }
-.app-comon h2 { color: var(--comon-txt); }
-.app-timeon h2 { color: var(--timeon-txt); }
-.app-calmon h2 { color: var(--calmon-txt); }
-.app-funon h2 { color: var(--funon-txt); }
-.app-slogan {
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--encre-faible);
-  margin-top: .3rem;
+.app-logo { width: 56px; flex: none; }
+.nom { display: block; color: var(--accent); margin-bottom: 4px; }
+.app::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid var(--accent);
+  border-width: 2.5px 2.5px 0 0;
+  transform: rotate(45deg);
+  flex: none;
+  margin: 0 4px 0 auto;
 }
-.app-texte { color: var(--encre-doux); max-width: 46ch; }
-.puces { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
-.puces li {
-  font-size: .8rem;
-  padding: .22rem .6rem;
-  border: 1px solid var(--bord);
-  border-radius: 999px;
-  color: var(--encre-doux);
-  background: color-mix(in srgb, var(--fond) 55%, transparent);
+.jeux { margin-top: 30px; }
+.jeux .chapo { font-size: .9375rem; margin: 4px 0 16px; }
+.jeux .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left; }
+@media (min-width: 48rem) {
+  .outils .app { position: relative; flex-direction: column; padding: 28px 16px; }
+  .outils .app-logo { width: 72px; }
+  .outils .nom { font-size: 1.75rem; margin-bottom: 6px; }
+  .outils .app::after { position: absolute; top: 24px; right: 22px; }
 }
-.app-bas { margin-top: auto; display: flex; flex-direction: column; gap: .7rem; }
-.ouvrir {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  padding: .72rem 1.1rem;
-  border-radius: 12px;
-  font-family: var(--titre);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: filter .15s ease;
+.app:focus-visible { outline-color: var(--accent); }
+@media (hover: hover) {
+  .app:hover { border-color: var(--accent); }
+  .btn-theme:hover { border-color: var(--encre-doux); }
+  summary:hover { color: var(--encre); }
 }
-.ouvrir:hover { filter: brightness(1.08); }
-
-/* Toute la carte ouvre l'application : la zone cliquable passe du bouton seul
-   au panneau entier, sans rien ajouter à l'écran. Le bouton reste le seul
-   élément focalisable, donc le clavier et les lecteurs d'écran ne voient
-   qu'une cible, celle qui porte le libellé. En contrepartie, le texte de la
-   carte n'est plus sélectionnable : c'est une carte qu'on ouvre, pas qu'on
-   recopie. */
-.ouvrir::after { content: ""; position: absolute; inset: 0; }
-.app:hover .ouvrir { filter: brightness(1.08); }
-
-.app-pictool .ouvrir { background: var(--pictool-2); color: var(--sur-orange); }
-.app-comon .ouvrir { background: var(--comon-1); color: var(--sur-vert); }
-.app-timeon .ouvrir { background: var(--timeon-1); color: var(--sur-violet); }
-.app-calmon .ouvrir { background: var(--calmon-1); color: var(--sur-bleu); }
-.app-funon .ouvrir { background: var(--funon-1); color: var(--sur-rouge); }
-.ouvrir svg { flex: none; }
-.usage { font-size: .84rem; color: var(--encre-faible); }
-
-/* Le groupe des jeux : un filet, et rien de plus. Les deux cartes sont les
-   mêmes que les autres — ce qui les met à part, c'est leur place en bas de
-   page et le titre qui les introduit, pas un traitement graphique qui les
-   ferait passer pour une autre sorte d'objet. */
-.jeux { border-top: 1px solid var(--bord); }
-
-/* ───────────── Ce qui vaut pour les cinq ───────────── */
-.commun { background: var(--barre); border-block: 1px solid var(--bord); }
-.titre-section { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.015em; }
-.regles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1.1rem 1.75rem;
-  margin-top: 1.5rem;
-  list-style: none;
-  padding: 0;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .app { transition: transform .15s, border-color .15s; }
+  .app:hover { transform: translateY(-2px); }
 }
-.regles li { min-width: 0; }
-.regles b { display: block; font-family: var(--titre); font-weight: 700; font-size: 1.02rem; }
-.regles span { color: var(--encre-doux); font-size: .94rem; }
+.app:active { border-color: var(--accent); }
 
-/* ───────────── Légende de la clé ───────────── */
+/* Volets natifs, avec la même flèche que dans les applications. */
+.informations { padding-block: 32px; color: var(--encre-doux); font-size: .9375rem; }
+.infos { max-width: 640px; margin-inline: auto; border-top: 1px solid var(--bord); }
+summary { padding: 12px 6px; min-height: 46px; cursor: pointer; font-weight: 600; }
+summary:focus-visible { outline-offset: -2px; }
+.infos[open] summary, .infos b { color: var(--encre); }
+.infos p { margin-bottom: 14px; }
 .legende {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: .55rem;
-  margin-top: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
   list-style: none;
   padding: 0;
+  margin: 16px 0 20px;
 }
-.legende li {
-  display: flex;
-  align-items: baseline;
-  gap: .55rem;
-  min-width: 0;
-  padding: .45rem .7rem;
-  border-radius: 10px;
-  background: var(--plateau);
-  border: 1px solid var(--bord);
-}
-.pastille { flex: none; width: 14px; height: 14px; border-radius: 4px; align-self: center; }
-.legende b { font-weight: 600; font-size: .92rem; }
-.legende em { font-style: normal; color: var(--encre-faible); font-size: .82rem; }
+.legende li { display: flex; gap: 10px; align-items: center; }
+.pastille { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.legende em { display: block; font-style: normal; }
 
-/* ───────────── Pied ───────────── */
-.pied { border-top: 1px solid var(--bord); }
-.pied p { font-size: .84rem; color: var(--encre-faible); max-width: 70ch; }
-.pied p + p { margin-top: .7rem; }
-.pied a { color: var(--encre-doux); }
-
-:where(a, button):focus-visible {
-  outline: 2px solid var(--pictool-2);
-  outline-offset: 2px;
-}
-
-.masthead h1 { margin-top:clamp(1.3rem,4vw,2.4rem); font-size:clamp(1.65rem,5vw,2.9rem); }
-.btn-theme { min-width:44px; min-height:44px; }
-.acces { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:1.55rem; }
-.acces a { display:flex; flex-direction:column; gap:14px; align-items:flex-start; border-radius:18px; border:1px solid var(--bord-fort); background:var(--plateau); padding:18px 14px; text-decoration:none; line-height:1.2; }
-.acces svg { width:48px; height:48px; display:block; flex:none; }
-.acces b { font-family:var(--titre); font-size:1.12rem; }
-.acces small { display:block; font-size:.92rem; color:var(--encre-doux); margin-top:.3em; }
-.acces a:hover, .acces a:focus-visible { outline:3px solid var(--encre); outline-offset:2px; }
-.chapo { font-size:1rem; margin-block:1.35rem 2rem; max-width:76ch; }
-@media(max-width:850px) {
-  .acces { grid-template-columns:1fr 1fr; gap:10px; }
-  .acces a { flex-direction:row; align-items:center; padding:12px; }
-  .acces a:first-child { grid-column:1/-1; }
-}
-@media(max-width:590px) {
-  .acces { grid-template-columns:1fr; margin-top:1rem; gap:8px; }
-  .acces a { padding:8px 12px; border-radius:14px; }
-  .acces svg { width:42px; height:42px; }
-  .acces b { font-size:1.05rem; }
-  .acces small { margin-top:.1em; }
+@media (max-width: 47.999rem) {
+  .contenu { max-width: 560px; }
+  .barre-haut { padding-block: 8px; }
+  .marque-logo { width: 40px; }
+  .marque-nom { font-size: 1.3rem; }
+  main { padding-top: 20px; }
+  .chapo, .jeux .chapo { margin: 5px 0 14px; font-size: .875rem; }
+  .grille, .jeux .grille { grid-template-columns: 1fr; gap: 10px; text-align: left; }
+  .app { padding: 14px; gap: 12px; border-radius: 14px; font-size: .9375rem; }
+  .app-logo { width: 48px; }
+  .nom { font-size: 1.25rem; margin-bottom: 3px; }
+  .jeux { margin-top: 20px; }
+  .jeux h2 { font-size: 1.3rem; }
+  .informations { padding-block: 22px; }
 }
 </style>
 </head>
@@ -479,33 +274,7 @@ a, button, label, input, select { touch-action: manipulation; }
         </svg>
       </button>
     </div>
-
-    <h1>Que veux-tu faire ?</h1>
-    <nav class="acces" aria-label="Accès direct aux applications">
-      <a href="https://julienverstraet.github.io/comon/">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#logo-comon"/></svg>
-        <span><b>Parler</b><small>Com'On</small></span>
-      </a>
-      <a href="https://julienverstraet.github.io/pictool/">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#logo-pictool"/></svg>
-        <span><b>Créer un support</b><small>Pictool</small></span>
-      </a>
-      <a href="https://julienverstraet.github.io/timeon/">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#logo-timeon"/></svg>
-        <span><b>Voir le temps</b><small>Time’On</small></span>
-      </a>
-      <a href="https://julienverstraet.github.io/calmon/">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#logo-calmon"/></svg>
-        <span><b>Jouer au toucher</b><small>Calm’On</small></span>
-      </a>
-      <a href="https://julienverstraet.github.io/funon/">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#logo-funon"/></svg>
-        <span><b>Conduire le métro</b><small>Fun’On</small></span>
-      </a>
-    </nav>
-    <p class="chapo">Cinq applications gratuites, sans compte ni installation. Pour les personnes qui en ont besoin, leurs proches et les professionnels.</p>
   </div>
-
   <div class="cle" aria-hidden="true">
     <span style="background:#f6c744"></span>
     <span style="background:#5bb85e"></span>
@@ -518,51 +287,12 @@ a, button, label, input, select { touch-action: manipulation; }
   </div>
 </header>
 
-<main>
-  <section class="bande">
-    <div class="contenu grille-apps">
-
-      <article class="app app-pictool">
-        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="g-pictool-carte" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#A73A64"/>
-              <stop offset="1" stop-color="#ED8B00"/>
-            </linearGradient>
-          </defs>
-          <g id="logo-pictool">
-            <rect width="32" height="32" rx="9" fill="url(#g-pictool-carte)"/>
-            <rect x="7" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
-            <rect x="17.5" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
-          </g>
-        </svg>
-        <div>
-          <h2>Pictool</h2>
-          <p class="app-slogan">Supports visuels</p>
-        </div>
-        <p class="app-texte">
-          On cherche un mot, on clique un pictogramme, on remplit une grille, on imprime.
-          Cinq types de support, vos propres photos si besoin, export PDF en A4 ou A3.
-        </p>
-        <ul class="puces">
-          <li>Séquentiel</li>
-          <li>Cartes à découper</li>
-          <li>TLA</li>
-          <li>Planning de la semaine</li>
-          <li>Calendrier du mois</li>
-        </ul>
-        <div class="app-bas">
-          <a class="ouvrir" href="https://julienverstraet.github.io/pictool/">
-            Ouvrir Pictool
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <p class="usage">On prépare, on exporte en PDF, on imprime, on affiche.</p>
-        </div>
-      </article>
-
-      <article class="app app-comon">
+<main class="contenu">
+  <h1>Que veux-tu faire ?</h1>
+  <p class="chapo">Cinq applications gratuites, sans compte ni installation.</p>
+  <nav aria-label="Les cinq applications">
+    <div class="grille outils">
+      <a class="app app-comon" href="https://julienverstraet.github.io/comon/">
         <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="g-comon-carte" x1="0" y1="0" x2="1" y2="1">
@@ -579,33 +309,25 @@ a, button, label, input, select { touch-action: manipulation; }
             <rect x="19" y="13" width="4.5" height="4.5" rx="1.2" fill="#52C6EA"/>
           </g>
         </svg>
-        <div>
-          <h2>Com'On</h2>
-          <p class="app-slogan">Parler avec des images</p>
-        </div>
-        <p class="app-texte">
-          On appuie sur une image, elle est dite à voix haute et s'ajoute au message.
-          « manger · frites · encore » suffit à se faire comprendre : c'est l'idée qui compte,
-          pas la phrase.
-        </p>
-        <ul class="puces">
-          <li>Message lu à voix haute</li>
-          <li>Mes images, mes photos</li>
-          <li>Deuxième langue</li>
-          <li>13 000 pictogrammes</li>
-        </ul>
-        <div class="app-bas">
-          <a class="ouvrir" href="https://julienverstraet.github.io/comon/">
-            Ouvrir Com'On
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <p class="usage">On appuie sur une image, l'appareil parle à votre place.</p>
-        </div>
-      </article>
-
-      <article class="app app-timeon">
+        <span><span class="nom">Com'On</span> Parler avec des images</span>
+      </a>
+      <a class="app app-pictool" href="https://julienverstraet.github.io/pictool/">
+        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-pictool-carte" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A73A64"/>
+              <stop offset="1" stop-color="#ED8B00"/>
+            </linearGradient>
+          </defs>
+          <g id="logo-pictool">
+            <rect width="32" height="32" rx="9" fill="url(#g-pictool-carte)"/>
+            <rect x="7" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
+            <rect x="17.5" y="7" width="7.5" height="18" rx="2" fill="#fff"/>
+          </g>
+        </svg>
+        <span><span class="nom">Pictool</span> Créer un support visuel</span>
+      </a>
+      <a class="app app-timeon" href="https://julienverstraet.github.io/timeon/">
         <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="g-timeon-carte" x1="0" y1="0" x2="1" y2="1">
@@ -619,185 +341,87 @@ a, button, label, input, select { touch-action: manipulation; }
             <path d="M16 16 L16 6.7 A9.3 9.3 0 1 1 7.95 20.65 Z" fill="#6B4FD0"/>
           </g>
         </svg>
-        <div>
-          <h2>Time'On</h2>
-          <p class="app-slogan">Montrer le temps</p>
-        </div>
-        <p class="app-texte">
-          Un disque se vide, et au centre le pictogramme de ce qui vient après.
-          Les minuteurs disent combien de temps ; celui-ci dit aussi quoi ensuite,
-          et, en option, dans quel ordre se déroule la journée.
-        </p>
-        <ul class="puces">
-          <li>Durées préparées</li>
-          <li>Le temps en image</li>
-          <li>La journée : maintenant, après</li>
-          <li>Silence, son doux ou vibration</li>
-          <li>L'écran reste allumé</li>
-        </ul>
-        <div class="app-bas">
-          <a class="ouvrir" href="https://julienverstraet.github.io/timeon/">
-            Ouvrir Time'On
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <p class="usage">On appuie sur une durée, le disque se vide jusqu'à « fini ».</p>
-        </div>
-      </article>
-
+        <span><span class="nom">Time'On</span> Voir le temps qui reste</span>
+      </a>
     </div>
-  </section>
 
-  <!-- ───────────── Le groupe des jeux ─────────────
-       Calm'On et Fun'On sont mis à part, et en bas, parce qu'ils ne sont pas
-       du même ordre que les trois premières : on n'ouvre pas un jeu pour
-       préparer quelque chose. Les ranger parmi les outils ferait chercher un
-       usage là où il n'y en a pas, et c'est précisément ce qu'ils n'ont pas à
-       avoir. -->
-  <section class="bande jeux">
-    <div class="contenu">
-      <h2 class="titre-section">Les jeux</h2>
-      <p class="app-texte" style="margin-top:.6rem">Joue à ton rythme, sans score ni limite de temps.</p>
-
-      <div class="grille-apps" style="margin-top:1.75rem">
-
-      <article class="app app-calmon">
-        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4A6E99"/>
-              <stop offset="1" stop-color="#A8C4DE"/>
-            </linearGradient>
-          </defs>
-          <g id="logo-calmon">
-            <rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/>
-            <circle cx="16" cy="16" r="9.3" fill="#fff"/>
-            <path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/>
-            <circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/>
-            <circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/>
-            <circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/>
-          </g>
-        </svg>
-        <div>
-          <h2>Calm'On</h2>
-          <p class="app-slogan">Jouer du bout des doigts</p>
-        </div>
-        <p class="app-texte">
-          Fais couler le sable, éclate les bulles ou mélange les couleurs.
-        </p>
-        <ul class="puces">
-          <li>Son et vibrations réglables</li>
-        </ul>
-        <div class="app-bas">
-          <a class="ouvrir" href="https://julienverstraet.github.io/calmon/">
-            Ouvrir Calm'On
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="app app-funon">
-        <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="g-funon-carte" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#D64541"/>
-              <stop offset="1" stop-color="#FFB38A"/>
-            </linearGradient>
-          </defs>
-          <g id="logo-funon">
-            <rect width="32" height="32" rx="9" fill="url(#g-funon-carte)"/>
-            <rect x="8.5" y="6.4" width="15" height="15.4" rx="5.2" fill="#fff"/>
-            <rect x="10.9" y="8.9" width="10.2" height="5.8" rx="2.2" fill="#D64541"/>
-            <circle cx="12.7" cy="18.5" r="1.45" fill="#D64541"/>
-            <circle cx="19.3" cy="18.5" r="1.45" fill="#D64541"/>
-            <rect x="6.8" y="24.1" width="18.4" height="1.9" rx=".95" fill="#fff"/>
-          </g>
-        </svg>
-        <div>
-          <h2>Fun'On</h2>
-          <p class="app-slogan">Conduire et construire</p>
-        </div>
-        <p class="app-texte">
-          Conduis le métro ou laisse la rame avancer toute seule. Ajoute et renomme des stations.
-        </p>
-        <ul class="puces">
-          <li>Trois modes de conduite</li>
-        </ul>
-        <div class="app-bas">
-          <a class="ouvrir" href="https://julienverstraet.github.io/funon/">
-            Ouvrir Fun'On
-            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-
+    <section class="jeux" aria-labelledby="titre-jeux">
+      <h2 id="titre-jeux">Les jeux</h2>
+      <p class="chapo">Joue à ton rythme, sans score ni limite de temps.</p>
+      <div class="grille">
+        <a class="app app-calmon" href="https://julienverstraet.github.io/calmon/">
+          <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4A6E99"/>
+                <stop offset="1" stop-color="#A8C4DE"/>
+              </linearGradient>
+            </defs>
+            <g id="logo-calmon">
+              <rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/>
+              <circle cx="16" cy="16" r="9.3" fill="#fff"/>
+              <path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/>
+              <circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/>
+              <circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/>
+              <circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/>
+            </g>
+          </svg>
+          <span><span class="nom">Calm'On</span> Jouer du bout des doigts</span>
+        </a>
+        <a class="app app-funon" href="https://julienverstraet.github.io/funon/">
+          <svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="g-funon-carte" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#D64541"/>
+                <stop offset="1" stop-color="#FFB38A"/>
+              </linearGradient>
+            </defs>
+            <g id="logo-funon">
+              <rect width="32" height="32" rx="9" fill="url(#g-funon-carte)"/>
+              <rect x="8.5" y="6.4" width="15" height="15.4" rx="5.2" fill="#fff"/>
+              <rect x="10.9" y="8.9" width="10.2" height="5.8" rx="2.2" fill="#D64541"/>
+              <circle cx="12.7" cy="18.5" r="1.45" fill="#D64541"/>
+              <circle cx="19.3" cy="18.5" r="1.45" fill="#D64541"/>
+              <rect x="6.8" y="24.1" width="18.4" height="1.9" rx=".95" fill="#fff"/>
+            </g>
+          </svg>
+          <span><span class="nom">Fun'On</span> Conduire le métro</span>
+        </a>
       </div>
-    </div>
-  </section>
-
-  <section class="bande commun">
-    <div class="contenu">
-      <h2 class="titre-section">Ce qui vaut pour les cinq</h2>
-      <ul class="regles">
-        <li>
-          <b>Rien à installer</b>
-          <span>Un navigateur suffit : mobile, tablette ou ordinateur, les cinq applications tournent partout. Aucun compte, aucun mot de passe.</span>
-        </li>
-        <li>
-          <b>Les recherches et la voix</b>
-          <span>Les mots recherchés et les demandes de pictogrammes passent par ARASAAC. Évitez les noms et adresses. Com'On privilégie les voix locales. Une autre voix demande votre accord et peut transmettre les textes à son fournisseur.</span>
-        </li>
-        <li>
-          <b>Sur un appareil partagé</b>
-          <span>Les photos restent dans le navigateur et peuvent figurer dans les fichiers enregistrés. Demandez l’accord de la personne et vérifiez qui peut retrouver vos supports. GitHub Pages journalise les adresses IP des visiteurs pour la sécurité du site.</span>
-        </li>
-        <li>
-          <b>Le même code couleur</b>
-          <span>La clé de Fitzgerald, celle de TD Snap et d'ARASAAC. Qui connaît déjà le tableau papier retrouve ses repères à l'écran.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="bande">
-    <div class="contenu">
-      <h2 class="titre-section">La clé de Fitzgerald</h2>
-      <p class="app-texte" style="margin-top:.6rem">
-        Chaque catégorie de mot a sa couleur, la même d'une application à l'autre : le TLA
-        de Pictool et les tableaux de Com'On se lisent de la même façon.
-      </p>
-      <ul class="legende">
-        <li><span class="pastille" style="background:#f6c744"></span><span><b>Pronoms</b> <em>je, tu, elle</em></span></li>
-        <li><span class="pastille" style="background:#5bb85e"></span><span><b>Verbes</b> <em>veux, aller, manger</em></span></li>
-        <li><span class="pastille" style="background:#4f9ddb"></span><span><b>Descriptifs</b> <em>content, grand</em></span></li>
-        <li><span class="pastille" style="background:#f0902f"></span><span><b>Noms</b> <em>maman, eau</em></span></li>
-        <li><span class="pastille" style="background:#ef8fbb"></span><span><b>Mots sociaux</b> <em>oui, bonjour</em></span></li>
-        <li><span class="pastille" style="background:#a884d4"></span><span><b>Questions</b> <em>où, quoi</em></span></li>
-        <li><span class="pastille" style="background:#e05454"></span><span><b>Négation</b> <em>non, arrête</em></span></li>
-        <li><span class="pastille" style="background:#b9b9b9"></span><span><b>Divers</b> <em>encore, ici</em></span></li>
-      </ul>
-    </div>
-  </section>
+    </section>
+  </nav>
 </main>
 
-<footer class="bande pied">
-  <div class="contenu">
-    <p>
-      Les symboles pictographiques utilisés sont la propriété du Gouvernement d'Aragon et ont
-      été créés par Sergio Palao pour <a href="https://arasaac.org">ARASAAC</a>, qui les
-      distribue sous licence Creative Commons (BY-NC-SA).
-    </p>
-    <p>
-      Com'Pass réunit cinq applications libres d'accès, pour les professionnels comme pour
-      les familles. Conçues par Julien, éducateur spécialisé — développées avec l'assistance
-      de Claude (Anthropic).
-    </p>
-  </div>
+<footer class="contenu informations">
+  <details class="infos">
+    <summary>Vie privée</summary>
+    <p><b>Recherche de pictogrammes.</b> ARASAAC reçoit les mots recherchés et les demandes de pictogrammes. Évite de saisir des noms ou des adresses.</p>
+    <p><b>Lecture à voix haute.</b> Com'On privilégie les voix de ton appareil. Une autre voix demande ton accord et peut transmettre les textes à son fournisseur.</p>
+    <p><b>Photos.</b> Elles restent dans le navigateur et peuvent figurer dans les fichiers enregistrés. Demande l’accord de la personne et vérifie qui peut retrouver tes supports sur un appareil partagé.</p>
+    <p><b>Hébergement.</b> GitHub Pages journalise les adresses IP des visiteurs pour la sécurité du site.</p>
+  </details>
+
+  <details class="infos">
+    <summary>La clé de Fitzgerald</summary>
+    <p>Les couleurs aident à retrouver les mots selon leur rôle. Voici la légende des tableaux de langage assisté de Pictool. Com'On reprend ce principe avec quelques couleurs différentes.</p>
+    <ul class="legende">
+      <li><span class="pastille" style="background:#f6c744"></span><span><b>Pronoms</b> <em>je, tu, elle</em></span></li>
+      <li><span class="pastille" style="background:#5bb85e"></span><span><b>Verbes</b> <em>veux, aller, manger</em></span></li>
+      <li><span class="pastille" style="background:#4f9ddb"></span><span><b>Descriptifs</b> <em>content, grand</em></span></li>
+      <li><span class="pastille" style="background:#f0902f"></span><span><b>Noms</b> <em>maman, eau</em></span></li>
+      <li><span class="pastille" style="background:#ef8fbb"></span><span><b>Mots sociaux</b> <em>oui, bonjour</em></span></li>
+      <li><span class="pastille" style="background:#a884d4"></span><span><b>Questions</b> <em>où, quoi</em></span></li>
+      <li><span class="pastille" style="background:#e05454"></span><span><b>Négation</b> <em>non, arrête</em></span></li>
+      <li><span class="pastille" style="background:#b9b9b9"></span><span><b>Divers</b> <em>encore, ici</em></span></li>
+    </ul>
+  </details>
+
+  <details class="infos">
+    <summary>À propos de Com'Pass</summary>
+    <p>Com'Pass réunit cinq applications pour les personnes qui en ont besoin, leurs proches et les professionnels. Un navigateur suffit, sur téléphone, tablette ou ordinateur.</p>
+    <p>Les symboles pictographiques sont la propriété du Gouvernement d'Aragon. Sergio Palao les a créés pour <a href="https://arasaac.org">ARASAAC</a>, qui les distribue sous licence Creative Commons (BY-NC-SA).</p>
+    <p>Com'Pass a été conçu par Julien, éducateur spécialisé, et développé avec l'assistance de Claude (Anthropic) et de ChatGPT (OpenAI).</p>
+  </details>
 </footer>
 
 <script>
@@ -814,33 +438,30 @@ a, button, label, input, select { touch-action: manipulation; }
     try { localStorage.setItem('theme', v); } catch (e) { /* navigation privée */ }
   }
 
-  function sombreActuel() {
-    var choix = racine.getAttribute('data-theme');
-    if (choix === 'dark')  return true;
-    if (choix === 'light') return false;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
+  var systeme = window.matchMedia('(prefers-color-scheme: dark)');
+  var choix = lire();
 
-  function majBouton() {
-    var sombre = sombreActuel();
-    soleil.hidden = !sombre;      // sur fond sombre, on propose le soleil
-    lune.hidden   = sombre;
+  function afficherTheme() {
+    var sombre = choix === 'dark' || (choix !== 'light' && systeme.matches);
+    racine.setAttribute('data-theme', sombre ? 'dark' : 'light');
+    document.querySelector('meta[name="theme-color"]').content = sombre ? '#22303F' : '#FFFFFF';
+    soleil.toggleAttribute('hidden', !sombre);
+    lune.toggleAttribute('hidden', sombre);
     bouton.setAttribute('aria-label', sombre ? 'Passer en thème clair' : 'Passer en thème sombre');
   }
 
-  var memorise = lire();
-  if (memorise === 'dark' || memorise === 'light') racine.setAttribute('data-theme', memorise);
-  majBouton();
-
+  afficherTheme();
   bouton.addEventListener('click', function () {
-    var vers = sombreActuel() ? 'light' : 'dark';
-    racine.setAttribute('data-theme', vers);
-    ecrire(vers);
-    majBouton();
+    choix = racine.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    ecrire(choix);
+    afficherTheme();
   });
+  systeme.addEventListener('change', afficherTheme);
 
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-    if (!racine.getAttribute('data-theme')) majBouton();
+  document.querySelectorAll('.infos').forEach(function (volet) {
+    volet.addEventListener('toggle', function () {
+      if (volet.open) volet.scrollIntoView({ block: 'nearest' });
+    });
   });
 })();
 </script>

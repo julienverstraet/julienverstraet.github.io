@@ -1,48 +1,54 @@
 # Com'Pass
 
-La page d'accueil de la suite : trois outils de communication et de supports
-visuels, et deux applications de jeux. Une seule page HTML, sans dépendance,
-servie par GitHub Pages à la racine du domaine :
-**https://julienverstraet.github.io/**
+[Com'Pass](https://julienverstraet.github.io/) réunit trois outils et deux jeux
+gratuits. Un navigateur suffit, sans compte ni installation.
 
 > on se comprend
 
 ## Les cinq applications
 
-**Trois outils**, qu'on ouvre pour préparer quelque chose.
+Chaque carte est un lien unique. Le logo, le nom et une action courte permettent
+de choisir une application. Sur ordinateur, les trois outils sont alignés
+au-dessus des deux jeux. Sur téléphone, les cinq cartes se suivent dans le même
+ordre, en une colonne.
 
-**[Pictool](https://julienverstraet.github.io/pictool/)** — supports visuels à
-imprimer : séquentiels, cartes à découper, tableaux de langage assisté, planning
-de la semaine, calendrier du mois. Recherche de pictogrammes ARASAAC, photos,
-export PDF en A4 ou A3. ([dépôt](https://github.com/julienverstraet/pictool))
+### Les outils
 
-**[Com'On](https://julienverstraet.github.io/comon/)** — communication alternative
-et améliorée : on appuie sur une image, l'application lit le message à voix haute.
-13 000 pictogrammes, ses propres photos, une deuxième langue.
+**[Com'On](https://julienverstraet.github.io/comon/)** permet de parler avec
+des pictogrammes ou des photos. L'application lit le message à voix haute.
 ([dépôt](https://github.com/julienverstraet/comon))
 
-**[Time'On](https://julienverstraet.github.io/timeon/)** — montrer le temps qui
-reste : un disque se vide, et au centre le pictogramme de ce qui vient après. Les
-minuteurs disent combien de temps ; celui-ci dit aussi quoi ensuite, et dans quel
-ordre se déroule la journée. ([dépôt](https://github.com/julienverstraet/timeon))
+**[Pictool](https://julienverstraet.github.io/pictool/)** permet de créer et
+d'imprimer des séquentiels, des cartes à découper, des tableaux de langage
+assisté, des plannings et des calendriers avec des pictogrammes ARASAAC ou
+des photos. Les supports s'exportent en PDF au format A4 ou A3.
+([dépôt](https://github.com/julienverstraet/pictool))
 
-**Puis deux jeux**, qu'on ouvre pour le plaisir et pas pour préparer quoi que ce
-soit. Aucun des deux ne se gagne ni ne se perd : ni score, ni chronomètre, ni
-partie ratée. Ils ne demandent jamais rien au réseau.
+**[Time'On](https://julienverstraet.github.io/timeon/)** montre le temps qui
+reste, l'activité suivante et le déroulement de la journée.
+([dépôt](https://github.com/julienverstraet/timeon))
 
-**[Calm'On](https://julienverstraet.github.io/calmon/)** — trois jouets à
-toucher : du sable qui tombe, des bulles qu'on éclate, de la couleur qui
-tourbillonne. On touche, ça répond ; il n'y a rien à finir et rien qui s'arrête
-tout seul. ([dépôt](https://github.com/julienverstraet/calmon))
+### Les jeux
 
-**[Fun'On](https://julienverstraet.github.io/funon/)** — l'application de jeux,
-dont le premier est la conduite d'une rame de métro sur un réseau inventé, qu'on
-renomme et qu'on agrandit. Il y a un but — le terminus — et on voit toujours
-combien il reste de stations. ([dépôt](https://github.com/julienverstraet/funon))
+Chacun joue à son rythme, sans score ni limite de temps.
 
-Pictool et Com'On suivent le même code couleur, la **clé de Fitzgerald**, celle
-de TD Snap et d'ARASAAC : qui connaît déjà le tableau papier retrouve ses repères
-à l'écran. La page d'accueil en montre la légende complète.
+**[Calm'On](https://julienverstraet.github.io/calmon/)** propose cinq jeux à
+toucher. On peut notamment faire couler du sable, éclater des bulles ou mélanger
+des couleurs. ([dépôt](https://github.com/julienverstraet/calmon))
+
+**[Fun'On](https://julienverstraet.github.io/funon/)** permet de conduire le
+métro, de laisser avancer la rame et d'ajouter ou de renommer des stations.
+([dépôt](https://github.com/julienverstraet/funon))
+
+## Les trois volets
+
+Sous les cartes, trois volets indépendants sont fermés au départ.
+
+- **Vie privée** explique ce que reçoivent ARASAAC et les fournisseurs de voix,
+  comment les photos sont conservées et ce que journalise GitHub Pages.
+- **La clé de Fitzgerald** présente les huit couleurs des tableaux de langage
+  assisté de Pictool. Com'On reprend ce principe avec quelques couleurs différentes.
+- **À propos de Com'Pass** présente le public de la suite et les crédits.
 
 ## Le dépôt
 
@@ -55,27 +61,19 @@ de TD Snap et d'ARASAAC : qui connaît déjà le tableau papier retrouve ses rep
 Le dépôt ne contient que ce qui est publié : les brouillons et les documents de
 travail restent en local, écartés par le `.gitignore`.
 
-Pour travailler dessus, ouvrez `index.html` dans un navigateur : il n'y a rien à
-installer ni à compiler. Les couleurs sont des variables CSS déclarées en haut du
-`<style>`, thème sombre d'abord puis thème clair. Chaque application y a sa paire
-de couleurs — `--funon-1` et `--funon-2` pour la dernière — déclinée en `--*-txt`
-pour le titre de sa carte, qui ne peut pas être la même sur fond sombre et sur
-fond clair.
+Ouvrez `index.html` dans un navigateur. Il n'y a rien à installer ni à compiler.
+Les liens des cartes ouvrent les applications publiées, même depuis le fichier
+local.
 
-Les trois outils sont dans la première grille, les deux jeux dans un groupe à
-part en bas de page. Un groupe « jeux » n'a été créé qu'avec sa deuxième carte :
-avec une seule, il n'aurait rien voulu dire.
+Les couleurs des cartes et les deux thèmes sont définis au début du CSS.
+La page suit le thème du système jusqu'à ce qu'on choisisse le thème clair
+ou sombre. Le navigateur mémorise ce choix sous la clé `theme`.
 
-**Pas de zoom par double tape**, ici comme dans les cinq applications. Sur un
-iPhone, deux tapes rapprochées grossissent la page autour du point touché, et
-sur une page qui n'est qu'une rangée de portes à pousser, hésiter entre deux
-applications suffit à les déclencher. `touch-action: manipulation` retire ce
-seul geste ; le zoom à deux doigts reste, et c'est lui qui sert à grossir.
-
-**Le sous-titre d'une application s'écrit à deux endroits** : sur sa carte ici,
-et dans le `<small>` de son propre en-tête, dans un autre dépôt — et rien ne
-tient les deux ensemble. C'est comme cela que Time'On s'est retrouvé avec deux
-sous-titres divergents. Les écrire dans la même séance, et vérifier.
+Les cartes sont des liens HTML et les volets utilisent `details` et `summary`.
+La touche Tab parcourt le bouton de thème, les cinq applications puis les
+volets. Entrée ouvre un lien. Entrée ou Espace ouvre et referme un volet.
+Sur écran tactile, `touch-action: manipulation` conserve le zoom à deux doigts
+et évite le zoom accidentel par double appui.
 
 ## Mise en ligne
 
@@ -97,7 +95,7 @@ l'[Atelier Triay](https://github.com/ateliertriay/bricolage), et **Inter**, par 
 chaque fichier, comme cette licence l'exige.
 
 Conçu par Julien, éducateur spécialisé — développé avec l'assistance de Claude
-(Anthropic).
+(Anthropic) et de ChatGPT (OpenAI).
 
 ## Licence
 
