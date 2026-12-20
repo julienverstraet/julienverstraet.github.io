@@ -285,7 +285,7 @@ a, button, label, input, select { touch-action: manipulation; }
 /* ───────────── Les cinq applications ───────────── */
 .grille-apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 1.25rem;
 }
 .app {
@@ -415,6 +415,28 @@ a, button, label, input, select { touch-action: manipulation; }
   outline: 2px solid var(--pictool-2);
   outline-offset: 2px;
 }
+
+.masthead h1 { margin-top:clamp(1.3rem,4vw,2.4rem); font-size:clamp(1.65rem,5vw,2.9rem); }
+.btn-theme { min-width:44px; min-height:44px; }
+.acces { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:1.55rem; }
+.acces a { display:flex; flex-direction:column; gap:14px; align-items:flex-start; border-radius:18px; border:1px solid var(--bord-fort); background:var(--plateau); padding:18px 14px; text-decoration:none; line-height:1.2; }
+.acces svg { width:48px; height:48px; padding:7px; border-radius:14px; flex:none; background:var(--teinte); }
+.acces b { font-family:var(--titre); font-size:1.12rem; }
+.acces small { display:block; font-size:.92rem; color:var(--encre-doux); margin-top:.3em; }
+.acces a:hover, .acces a:focus-visible { outline:3px solid var(--encre); outline-offset:2px; }
+.chapo { font-size:1rem; margin-block:1.35rem 2rem; max-width:76ch; }
+@media(max-width:850px) {
+  .acces { grid-template-columns:1fr 1fr; gap:10px; }
+  .acces a { flex-direction:row; align-items:center; padding:12px; }
+  .acces a:first-child { grid-column:1/-1; }
+}
+@media(max-width:590px) {
+  .acces { grid-template-columns:1fr; margin-top:1rem; gap:8px; }
+  .acces a { padding:8px 12px; border-radius:14px; }
+  .acces svg { width:42px; height:42px; padding:6px; }
+  .acces b { font-size:1.05rem; }
+  .acces small { margin-top:.1em; }
+}
 </style>
 </head>
 
@@ -460,17 +482,30 @@ a, button, label, input, select { touch-action: manipulation; }
       </button>
     </div>
 
-    <p class="sur-titre">Applications web · libres d'accès</p>
-    <h1>Fabriquer les supports, donner la parole, montrer le temps — et deux applications pour jouer.</h1>
-    <p class="chapo">
-      Cinq applications, chacune de son côté. Trois outils d'abord : le premier fabrique
-      et imprime les supports visuels, le deuxième parle à voix haute, le troisième montre
-      le temps qui reste et la suite de la journée. Puis deux jeux : l'un pose trois jouets
-      sous les doigts, l'autre fait conduire une rame de métro sur un réseau qu'on invente.
-      Les trois outils travaillent les pictogrammes ARASAAC ; les deux jeux n'ont besoin de rien.
-      Pour toute personne qui en a besoin, et pour celles qui l'accompagnent.
-      Rien à installer, aucun compte à créer.
-    </p>
+    <h1>Que veux-tu faire ?</h1>
+    <nav class="acces" aria-label="Accès direct aux applications">
+      <a href="https://julienverstraet.github.io/comon/" style="--teinte:var(--comon-1)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h22v15H15l-7 6v-6H5z"/><path d="M10 13.5h.2m5.7 0h.2m5.7 0h.2" stroke-width="3"/></svg>
+        <span><b>Parler</b><small>Com'On</small></span>
+      </a>
+      <a href="https://julienverstraet.github.io/pictool/" style="--teinte:var(--pictool-1)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M5 20l6-6 7 7 4-4 5 5M4 23h24"/><circle cx="21" cy="11" r="2"/></svg>
+        <span><b>Créer un support</b><small>Pictool</small></span>
+      </a>
+      <a href="https://julienverstraet.github.io/timeon/" style="--teinte:var(--timeon-1)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="11"/><path d="M16 10v7l5 3M13 3h6"/></svg>
+        <span><b>Voir le temps</b><small>Time’On</small></span>
+      </a>
+      <a href="https://julienverstraet.github.io/calmon/" style="--teinte:var(--calmon-1)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="6"/><circle cx="23" cy="21" r="6"/><circle cx="23" cy="7" r="3"/><path d="M8 25h4m-2-2v4"/></svg>
+        <span><b>Jouer au toucher</b><small>Calm’On</small></span>
+      </a>
+      <a href="https://julienverstraet.github.io/funon/" style="--teinte:var(--funon-1)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="20" height="21" rx="5"/><path d="M6 15h20M16 4v11M11 19h1m8 0h1M11 24l-4 5m14-5 4 5M9 27h14"/></svg>
+        <span><b>Conduire le métro</b><small>Fun’On</small></span>
+      </a>
+    </nav>
+    <p class="chapo">Cinq applications gratuites, sans compte ni installation. Pour les personnes qui en ont besoin, leurs proches et les professionnels.</p>
   </div>
 
   <div class="cle" aria-hidden="true">
@@ -725,12 +760,12 @@ a, button, label, input, select { touch-action: manipulation; }
           <span>Un navigateur suffit : mobile, tablette ou ordinateur, les cinq applications tournent partout. Aucun compte, aucun mot de passe.</span>
         </li>
         <li>
-          <b>Internet seulement pour chercher</b>
-          <span>Les pictogrammes sont téléchargés depuis ARASAAC. La mise en page, les photos, l'export PDF, la voix, le minuteur et la journée fonctionnent hors ligne. Les deux jeux, eux, ne demandent jamais rien au réseau.</span>
+          <b>Les recherches et la voix</b>
+          <span>Les mots recherchés et les demandes de pictogrammes passent par ARASAAC. Évitez les noms et adresses. Com'On privilégie les voix locales. Une autre voix demande votre accord et peut transmettre les textes à son fournisseur.</span>
         </li>
         <li>
-          <b>Les photos ne partent nulle part</b>
-          <span>Elles sont réduites puis rangées dans la mémoire du navigateur, sur l'appareil. Pensez à demander l'accord de la personne photographiée.</span>
+          <b>Sur un appareil partagé</b>
+          <span>Les photos restent dans le navigateur et peuvent figurer dans les fichiers enregistrés. Demandez l’accord de la personne et vérifiez qui peut retrouver vos supports. GitHub Pages journalise les adresses IP des visiteurs pour la sécurité du site.</span>
         </li>
         <li>
           <b>Le même code couleur</b>
