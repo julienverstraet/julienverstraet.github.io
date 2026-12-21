@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-suite="accueil">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,56 +9,8 @@
 <!-- Le logo Com'Pass dans l'onglet : un SVG en ligne, donc aucun fichier à charger
      et un rendu net à toutes les tailles. Il fonctionne aussi au double-clic, en
      file://, où un fichier d'icône séparé peut être refusé. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23A73A64%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%236B4FD0%27/%3E%3Cstop offset=%271%27 stop-color=%27%2352C6EA%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M11.5 22.3 L9 28.8 L16.3 23.4 Z%27 fill=%27white%27/%3E%3Ccircle cx=%2716%27 cy=%2714.8%27 r=%279.3%27 fill=%27white%27/%3E%3Cpath d=%27M20.24 10.56 L17.48 16.28 L14.52 13.32 Z%27 fill=%27%23ED8B00%27/%3E%3Cpath d=%27M11.76 19.04 L17.48 16.28 L14.52 13.32 Z%27 fill=%27%231C9C4D%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22app-logo%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2032%2032%22%20focusable%3D%22false%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g-compass%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23A73A64%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%236B4FD0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2352C6EA%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url(%23g-compass)%22%2F%3E%3Cpath%20d%3D%22M11.5%2022.3%20L9%2028.8%20L16.3%2023.4%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214.8%22%20r%3D%229.3%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M20.24%2010.56%20L17.48%2016.28%20L14.52%2013.32%20Z%22%20fill%3D%22%23ED8B00%22%2F%3E%3Cpath%20d%3D%22M11.76%2019.04%20L17.48%2016.28%20L14.52%2013.32%20Z%22%20fill%3D%22%231C9C4D%22%2F%3E%3C%2Fsvg%3E">
 <style>
-/* Les deux polices sont hébergées ici, et non appelées chez Google. Com'Pass
-   annonce qu'il n'y a ni compte ni installation ; une requête vers un tiers à
-   chaque visite de la porte d'entrée de la suite allait contre cette promesse.
-   Brave la bloque de toute façon, ce qui faisait déjà retomber la page sur les
-   polices du système chez une partie des visiteurs.
-
-   Chaque famille est une police variable : un seul fichier couvre toutes les
-   graisses demandées, d'où la plage dans font-weight.
-
-   unicode-range fait que latin-ext n'est téléchargé que si un caractère de
-   cette plage apparaît vraiment sur la page — ce qui n'arrive pas aujourd'hui,
-   le œ et l'€ étant déjà dans latin. Il est là pour plus tard, sans rien
-   coûter maintenant.
-
-   Les licences OFL sont dans polices/, comme la licence l'exige. */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url(polices/BricolageGrotesque-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url(polices/BricolageGrotesque-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(polices/Inter-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(polices/Inter-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 /* Les teintes de chaque application restent lisibles sur les deux fonds. */
 :root {
   color-scheme: dark;
@@ -74,8 +26,8 @@
   --calmon: #A8C9EC;
   --funon: #FFB38A;
   --ombre: 0 3px 10px rgba(0, 0, 0, .18);
-  --titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --texte: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --titre: var(--suite-font);
+  --texte: var(--suite-font);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -231,39 +183,23 @@ summary:focus-visible { outline-offset: -2px; }
   .informations { padding-block: 22px; }
 }
 </style>
+<link rel="stylesheet" href="suite.css?v=1">
 </head>
 
 <body>
+<dialog class="suite-dialog" id="suite-about" aria-labelledby="suite-title">
+  <div class="suite-heading"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="about-g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#about-g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><h2 id="suite-title">Com’Pass</h2><button class="suite-close" type="button" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <p>Com’Pass réunit cinq applications gratuites pour les personnes accompagnées, leurs proches et les professionnels. Elles fonctionnent dans un navigateur, sans compte ni installation.</p>
+  <p>Pictogrammes de Sergio Palao pour <a href="https://arasaac.org/" target="_blank" rel="noopener">ARASAAC</a>, propriété du gouvernement d’Aragon, sous licence CC BY-NC-SA.</p>
+  <p>Conçu par Julien, éducateur spécialisé, avec l’assistance de Claude (Anthropic) et de ChatGPT (OpenAI).</p>
+</dialog>
 
 <header class="masthead">
   <div class="contenu">
-    <div class="barre-haut">
-      <div class="marque">
-        <!-- La marque Com'Pass : la bulle de parole fait cadran de boussole. Le dégradé
-             part du magenta où commence Pictool et finit sur le cyan où finit Com'On,
-             et l'aiguille porte une application par moitié : nord Pictool, sud Com'On.
-             Le violet du milieu, lui, n'attendait personne : c'est devenu celui de
-             Time'On, troisième application, qui se place entre les deux autres. -->
-        <span class="marque-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" focusable="false">
-            <defs>
-              <linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#A73A64"/>
-                <stop offset=".5" stop-color="#6B4FD0"/>
-                <stop offset="1" stop-color="#52C6EA"/>
-              </linearGradient>
-            </defs>
-            <rect width="32" height="32" rx="9" fill="url(#g-compass)"/>
-            <path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/>
-            <circle cx="16" cy="14.8" r="9.3" fill="#fff"/>
-            <path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/>
-            <path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/>
-          </svg>
-        </span>
-        <span class="marque-nom">Com'Pass<small>on se comprend</small></span>
-      </div>
+    <div class="barre-haut suite-bar">
+      <div class="suite-name"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><span>Com’Pass</span></div>
 
-      <button id="btn-theme" class="btn-theme" type="button" aria-label="Passer en thème clair">
+      <div class="suite-nav"><button type="button" class="suite-info" id="suite-info" aria-haspopup="dialog" aria-controls="suite-about" aria-label="À propos" title="À propos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v.3M10 11h2v6m-2 0h4"/></svg><span>À propos</span></button><button id="btn-theme" class="btn-theme" type="button" aria-label="Passer en thème clair">
         <svg id="icone-soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
           <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2"
@@ -272,7 +208,7 @@ summary:focus-visible { outline-offset: -2px; }
         <svg id="icone-lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" hidden>
           <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/>
         </svg>
-      </button>
+      </button></div>
     </div>
   </div>
   <div class="cle" aria-hidden="true">
@@ -416,12 +352,7 @@ summary:focus-visible { outline-offset: -2px; }
     </ul>
   </details>
 
-  <details class="infos">
-    <summary>À propos de Com'Pass</summary>
-    <p>Com'Pass réunit cinq applications pour les personnes qui en ont besoin, leurs proches et les professionnels. Un navigateur suffit, sur téléphone, tablette ou ordinateur.</p>
-    <p>Les symboles pictographiques sont la propriété du Gouvernement d'Aragon. Sergio Palao les a créés pour <a href="https://arasaac.org">ARASAAC</a>, qui les distribue sous licence Creative Commons (BY-NC-SA).</p>
-    <p>Com'Pass a été conçu par Julien, éducateur spécialisé, et développé avec l'assistance de Claude (Anthropic) et de ChatGPT (OpenAI).</p>
-  </details>
+
 </footer>
 
 <script>
@@ -463,6 +394,16 @@ summary:focus-visible { outline-offset: -2px; }
       if (volet.open) volet.scrollIntoView({ block: 'nearest' });
     });
   });
+})();
+</script>
+<script>
+(function () {
+  const panel = document.getElementById('suite-about');
+  document.getElementById('suite-info').addEventListener('click', function () {
+    panel.showModal();
+    panel.dispatchEvent(new Event('suite-open'));
+  });
+  panel.querySelector('.suite-close').addEventListener('click', function () { panel.close(); });
 })();
 </script>
 </body>
