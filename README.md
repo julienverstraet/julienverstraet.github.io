@@ -36,8 +36,11 @@ Chacun joue à son rythme, sans score ni limite de temps.
 toucher. On peut notamment faire couler du sable, éclater des bulles ou mélanger
 des couleurs. ([dépôt](https://github.com/julienverstraet/calmon))
 
-**[Fun'On](https://julienverstraet.github.io/funon/)** permet de conduire le
-métro, de laisser avancer la rame et d'ajouter ou de renommer des stations.
+**[Fun'On](https://julienverstraet.github.io/funon/)** réunit quatre jeux.
+Dessin propose des feuilles libres, des coloriages et des tracés. Paires fait
+retrouver des images identiques, en paires, au loto ou parmi beaucoup d'autres,
+avec des pictogrammes ARASAAC ou des photos. Briques permet de construire, et
+Métro de conduire une rame ou de la laisser avancer.
 ([dépôt](https://github.com/julienverstraet/funon))
 
 ## Les trois volets
@@ -115,6 +118,7 @@ Le texte de ces deux licences accompagne les fichiers dans `polices/`, comme
 l'OFL l'exige, et doit être conservé en cas de redistribution.
 
 Com'Pass n'affiche aucun pictogramme : c'est une page de présentation. Ceux
-qu'utilisent Pictool, Com'On et Time'On proviennent d'ARASAAC et restent sous
-CC BY-NC-SA, comme indiqué dans les crédits ci-dessus. Calm'On et Fun'On, eux,
-n'en emploient aucun : tout y est dessiné par le code.
+qu'utilisent Pictool, Com'On, Time'On et le jeu Paires de Fun'On proviennent
+d'ARASAAC et restent sous CC BY-NC-SA, comme indiqué dans les crédits
+ci-dessus. Calm'On et les autres jeux de Fun'On n'en emploient aucun : tout y
+est dessiné par le code.
